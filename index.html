@@ -47,7 +47,7 @@
 .jr.rv .rvq{margin:0 0 4px}
 @media (prefers-reduced-motion:reduce){.starbtn svg,.sky .bg circle{animation:none}}
 </style>
-<script>(function(){var B="1795342550";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){var B="1795687138";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -297,6 +297,18 @@ details.cat>summary h2+.row,details.cat>summary+.row{border-top:0}
 .launch .lmot{margin:2px 0 0;font:500 1rem/1.4 var(--body)}
 .launch .ltitle{font:700 1.2rem/1.25 var(--display)}
 .launch .ltype{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--vitc)}
+.launch.noel{border:0;color:#fff4dc;background:radial-gradient(130% 90% at 15% 0%,#4a3510 0%,#1a1430 52%,#0c0b1c 100%);box-shadow:inset 0 0 0 1.5px #e9c66e,0 10px 34px -12px rgba(233,198,110,.6);position:relative;overflow:hidden}
+.launch.noel>*{position:relative;z-index:1}
+.launch.noel .ltype{color:#f3d78a;font-size:.68rem}
+.launch.noel .lmot{color:#fff4dc}
+.launch.noel .ltitle{color:#f8e3a6;font-size:1.3rem}
+.launch.noel .meta{color:#e6d8bb}
+.launch.noel .gbig{background:linear-gradient(135deg,#f8e19a,#c8952e);color:#1d1404;border:0;text-decoration:none}
+.launch.noel .gsoft{background:rgba(233,198,110,.08);color:#f3d78a;border:1px solid rgba(233,198,110,.55)}
+.launch.noel .etoiles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.launch.noel .etoiles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 2px rgba(255,220,140,.7);opacity:.2}
+@media (prefers-reduced-motion:no-preference){.launch.noel .etoiles i{animation:scint 2.6s ease-in-out infinite}}
+@keyframes scint{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
 .lact{display:flex;gap:8px}
 .lact a,.lact span.gbig{flex:1;text-align:center;text-decoration:none}
 .lact button{flex:none;width:auto;padding:12px 16px}
@@ -1444,7 +1456,10 @@ const OFFERTS=[
 const NOUVEAUTES=[
  {id:"appel",type:"serie",titre:"L'Appel des Gardiens",sous:"30 jours pour trouver le sens de ta vie",debut:"2026-10-18",fin:"2027-12-31",
   youtube:"https://youtu.be/3_lAj-ckL8Q",episode:"Pourquoi est-ce que je suis sur Terre ?",page:"https://www.lamagiedalessa.com/product-page/30-jours-pour-retrouver-le-sens-de-ta-vie",coupon:"GARDIENS2026",remise:"−50 %",
-  mot:"Coucou, c'est Georges ! Tu veux aller plus loin ? 30 jours pour trouver le sens de ta vie, te souvenir de qui tu es et œuvrer pour le monde. Crois-moi, ça fera toute la différence."}
+  mot:"Coucou, c'est Georges ! Tu veux aller plus loin ? 30 jours pour trouver le sens de ta vie, te souvenir de qui tu es et œuvrer pour le monde. Crois-moi, ça fera toute la différence."},
+ {id:"noel2026",type:"noel",titre:"−50 % sur tous les programmes et coffrets",sous:"Jusqu'au 25 décembre · sauf Vivant",debut:"2026-11-27",fin:"2026-12-25",
+  page:"https://www.lamagiedalessa.com/boutique",coupon:"NOEL2026",remise:"−50 %",
+  mot:"Coucou, c'est Georges ! Le mois de la magie commence. Deviens le héros, l'héroïne de ta propre vie : choisis ton aventure, la magie fait le reste."}
 ];
 // Méditations et soins : [titre, durée, lien YouTube]. Laisse "" tant que le lien n'existe pas.
 // Mes méditations (sur YouTube) : [titre, sous-titre, lien]. Laisse "" tant que le lien n'existe pas.
@@ -1682,8 +1697,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElemen
 function renderMedits(){
   const sec=(t,L)=>`<section class="card"><h2>${t}<span>${L.length}</span></h2>${L.map(m=>`<div class="med"><div class="info"><div class="name">${esc(m[0])}</div><div class="meta">${esc(m[1])}</div></div>${linkHTML(m)}</div>`).join("")}</section>`;
   const nv=NOUVEAUTES.filter(n=>n.debut<=today);
-  const nvHTML=nv.length?`<section class="card"><h2>Les annonces de Georges<span>${nv.length}</span></h2>${nv.map(n=>`<div class="med"><div class="info"><div class="name">${esc(n.titre)}</div><div class="meta">${n.type==="serie"?"La série du moment":"Vidéo gratuite"} · ${esc(n.sous)}${n.episode?` · Épisode 1 offert : « ${esc(n.episode)} »`:""}</div></div>
-      ${n.type==="serie"?(n.youtube?ytBtn(n.youtube,n.titre+" · Épisode 1","▶ Épisode 1 offert"):"")+(n.page?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?"":`<span class="soon">Lien à venir</span>`)):(n.youtube?ytBtn(n.youtube,n.titre,"▶ Regarder"," buy"):`<span class="soon">Lien à venir</span>`)}</div>`).join("")}</section>`:"";
+  const nvHTML=nv.length?`<section class="card"><h2>Les annonces de Georges<span>${nv.length}</span></h2>${nv.map(n=>`<div class="med"><div class="info"><div class="name">${esc(n.titre)}</div><div class="meta">${n.type==="serie"?"La série du moment":n.type==="noel"?"Le mois de la magie":"Vidéo gratuite"} · ${esc(n.sous)}${n.episode?` · Épisode 1 offert : « ${esc(n.episode)} »`:""}</div></div>
+      ${n.type==="serie"?(n.youtube?ytBtn(n.youtube,n.titre+" · Épisode 1","▶ Épisode 1 offert"):"")+(n.page?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?"":`<span class="soon">Lien à venir</span>`)):n.type==="noel"?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?ytBtn(n.youtube,n.titre,"▶ Regarder"," buy"):`<span class="soon">Lien à venir</span>`)}</div>`).join("")}</section>`:"";
   const exoCard=`<section class="card"><h2>Exercice du matin<span>2 min 30</span></h2><div class="med"><div class="info"><div class="name">Ancrage et étirement</div><div class="meta">5 mouvements de 30 secondes, en images</div></div><button type="button" class="go" data-exo="1">Ouvrir la fiche</button></div></section>`;
   const brCard=`<section class="card"><h2>Respirations<span>${BREATHS.length}</span></h2>${BREATHS.map((b,i)=>`<div class="med"><div class="info"><div class="name">${b.e} ${esc(b.n)}</div><div class="meta">${esc(b.s)} · ${brDur(b)}</div>${b.fast?`<div class="meta" style="color:var(--vitc);font-weight:600">⚠️ Assis ou allongé, jamais debout, en conduisant ou dans l'eau. À éviter enceinte, ou en cas d'hypertension, de souci cardiaque ou d'épilepsie.</div>`:""}</div><button type="button" class="go" data-br="${i}">Respirer</button></div>`).join("")}</section>`;
   document.getElementById("medits").innerHTML=sec("Mon voyage intérieur immersif",VOYAGES)+nvHTML+sec("Mes méditations",MEDITS)+sec("Mes playlists YouTube",PLAYLISTS);
@@ -2141,7 +2156,7 @@ function openG(mode){
 }
 function showGeorges(){openG("jour");}
 // ---------- Nouveauté de la semaine ----------
-const launchNow=()=>NOUVEAUTES.filter(n=>n.debut<=today&&today<=n.fin&&load("later_"+n.id,"")!==today);
+const launchNow=()=>{const L=NOUVEAUTES.filter(n=>n.debut<=today&&today<=n.fin&&load("later_"+n.id,"")!==today);return L.some(n=>n.type==="noel")?L.filter(n=>n.type==="noel"):L};
 function renderLaunch(){
   const L=launchNow(),slot=document.getElementById("launchSlot");
   // Petit mot du jour (une seule journée), à la place de la série du moment
@@ -2152,6 +2167,13 @@ function renderLaunch(){
     document.getElementById("majGo").onclick=()=>{showTab("a");showSub("s");window.scrollTo(0,0)};return;}
   if(!L.length){slot.innerHTML="";return;}
   slot.innerHTML=L.map(n=>{
+    if(n.type==="noel"){const et=[[8,12,0],[22,70,.6],[45,8,1.2],[70,28,.3],[88,60,1.7],[60,85,.9],[12,88,2.1],[93,14,1.4],[35,45,2.4]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join("");
+      return `<section class="card launch noel" aria-label="Le mois de la magie"><div class="etoiles" aria-hidden="true">${et}</div>
+      <div class="gdtop"><div class="gport sm">${U(GEORGES_SVG)}</div><div class="info"><div class="ltype">✦ Le mois de la magie ✨</div><p class="lmot">${esc(n.mot)}</p></div></div>
+      <div><div class="ltitle">${esc(n.titre)}</div><div class="meta">${esc(n.sous)}</div></div>
+      <div class="lact"><a class="gbig" href="${esc(n.page)}" target="_blank" rel="noopener">Je découvre</a><button type="button" class="gsoft" data-later="${n.id}">Plus tard</button></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px"><span class="meta">Avec le code</span><button type="button" class="gsoft" data-copy="${esc(n.coupon)}" style="font-weight:700;letter-spacing:1px">${esc(n.coupon)}</button></div>
+    </section>`;}
     const serie=n.type==="serie";
     const ep=n.youtube?`<a class="gbig" href="${esc(n.youtube)}" target="_blank" rel="noopener">${serie?"Écouter l'épisode 1 offert":"Regarder la vidéo"}</a>`:(n.page?`<a class="gbig" href="${esc(n.page)}" target="_blank" rel="noopener">Je découvre</a>`:`<span class="gbig" style="opacity:.6">Bientôt en ligne</span>`);
     const coupon=serie&&n.coupon?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px"><span class="meta">${esc(n.remise||"")} avec le code</span><button type="button" class="gsoft" data-copy="${esc(n.coupon)}" style="font-weight:700;letter-spacing:1px">${esc(n.coupon)}</button></div>`:"";
