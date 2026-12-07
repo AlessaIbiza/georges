@@ -1,228 +1,237 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eat to grow">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#2f6b4f">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1c1814">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>Eat to grow</title>
 <style>
-:root{--ink:#1f2a24;--muted:#5d6b63;--green:#2f6b4f;--green2:#3f8a66;--leaf:#e3efe6;--terra:#c8643b;--sand:#f7f2ea;--card:#fff;--line:#e3e8e3;--gold:#e2a23a}
+:root{color-scheme:dark;--bg:#1c1814;--card:#27211c;--card2:#302822;--ink:#f3ece2;--muted:#b3a899;--green:#8fd3a8;--green2:#3f8a66;--terra:#f0a070;--gold:#e8b04a;--line:#3a312a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--sand);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 90px) max(16px,env(safe-area-inset-left,0px))}
-h1{font:800 28px/1.1 Georgia,serif;color:var(--green);margin:0}
-h2{font:700 19px/1.2 Georgia,serif;color:var(--green);margin:22px 0 10px}
-.by{font-size:12.5px;color:var(--terra);font-weight:600;margin-top:3px}
-.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 0 var(--line)}
-.ring{display:flex;gap:16px;align-items:center;margin-top:16px}
-.ring svg{flex:none}
-.ring .num{font:800 30px/1 Georgia,serif;color:var(--green)}
-.ring .sub{color:var(--muted);font-size:13px}
-.msg{margin-top:6px;font-weight:600;color:var(--terra);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.food{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 11px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;min-width:0}
-.food span{font-size:13.5px;line-height:1.25;min-width:0}
-.food small{display:block;color:var(--muted);font-size:11.5px}
-.food b{flex:none;background:var(--leaf);color:var(--green);border-radius:99px;padding:3px 8px;font-size:12.5px}
-.food:active{transform:scale(.97)}
-.food.box b{background:#fbe6dc;color:var(--terra)}
-.cat{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:14px 0 6px}
-.log{list-style:none;margin:0;padding:0}
-.log li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.log button{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
-.check{list-style:none;margin:0;padding:0}
-.check li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
-.check li i{width:22px;height:22px;border-radius:7px;border:2px solid var(--green);flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px}
-.check li.on i{background:var(--green)}
-.check li.on span{color:var(--muted);text-decoration:line-through}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin-top:6px}
-.week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);height:100%;justify-content:flex-end}
-.week i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--green2);min-height:3px}
-.week i.low{background:#c9d9cf}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav button{flex:1;max-width:140px;border:0;background:none;padding:10px 4px 12px;font:600 12px/1.2 inherit;color:var(--muted);cursor:pointer}
-nav button span{display:block;font-size:20px;margin-bottom:2px}
-nav button[aria-pressed=true]{color:var(--green)}
-.pane[hidden]{display:none}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{font-weight:700;color:var(--green);width:30%}
-.today td{background:var(--leaf)}
-.rec{margin-bottom:12px}
-.rec img,.rec .ph{width:100%;height:150px;object-fit:cover;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:700 20px Georgia,serif}
-.rec h3{margin:10px 0 2px;font:700 17px Georgia,serif}
-.rec .p{display:inline-block;background:var(--terra);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600}
-.rec .ing{color:var(--muted);font-size:13px;margin:6px 0}
-.rec ol{margin:6px 0 0;padding-left:20px;font-size:14px}
-.rec li{margin-bottom:4px}
-.set{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);margin-top:10px}
-.set input{width:64px;font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:8px}
-.meal{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
-.meal:last-child{border-bottom:0}
-.meal .tick{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--green);flex:none;display:grid;place-items:center;background:#fff;color:#fff;font-size:16px;cursor:pointer;margin-top:2px}
-.meal.on .tick{background:var(--green)}
-.meal .t{min-width:0;flex:1}
-.meal .w{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.meal .d{font-size:15.5px;font-weight:600;margin:1px 0 3px}
-.meal.on .d{color:var(--muted);text-decoration:line-through}
-.meal .p{display:inline-block;background:var(--leaf);color:var(--green);border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:8px}
-.meal a{color:var(--terra);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
-.cook{background:var(--terra);color:#fff;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px}
-.cook b{display:block;font-size:15.5px}
-.cook a{color:#fff;font-weight:700;text-decoration:underline;cursor:pointer}
-details.more{margin-top:18px}
-details.more summary{cursor:pointer;font:700 17px Georgia,serif;color:var(--green);list-style:none}
-details.more summary::-webkit-details-marker{display:none}
-.sheet{position:fixed;inset:0;background:rgba(20,30,25,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden]{display:none}
-.sheet .in{background:var(--sand);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 20px)}
-.sheet .x{float:right;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
-.toast.on{opacity:1}
-.install{font-size:13px;color:var(--muted);background:#fff;border-radius:12px;padding:12px;margin-top:14px}
-.reset{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
-</style></head><body>
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+h1{font:800 30px/1.1 Georgia,serif;color:var(--green);margin:0}
+.by{font-size:13px;color:var(--terra);font-weight:600;margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.dayb{background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+.bar{margin:16px 0 4px;background:var(--card);border-radius:16px;padding:12px 14px}
+.bar .l{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.bar .l b{color:var(--ink);font-size:17px}
+.bar .t{height:12px;background:#3a312a;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:width .4s}
+.hint{color:var(--muted);font-size:14px;margin:14px 2px 10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mb{position:relative;border:2px solid transparent;background:var(--card);border-radius:18px;padding:12px 8px 12px;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mb svg{width:58px;height:58px}
+.mb .n{font:800 18px/1.1 Georgia,serif}
+.mb .s{font-size:12.5px;color:var(--muted)}
+.mb[aria-pressed=true]{border-color:var(--gold);background:var(--card2)}
+.mb.done::after{content:"✓";position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.meal{margin-top:16px;background:var(--card);border-radius:20px;padding:16px}
+.meal h2{font:800 25px/1.15 Georgia,serif;color:var(--gold);margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+.tag{background:#3a312a;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.tag.p{background:var(--green2);color:#fff}
+h3{font:700 13px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.need div{background:var(--card2);border-radius:14px;padding:8px 4px 9px;text-align:center;font-size:12.5px;line-height:1.25}
+.need svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+.need b{display:block;font-size:13.5px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;background:var(--card2);border-radius:16px;padding:12px 12px 14px;margin-bottom:10px;cursor:pointer;position:relative;transition:opacity .2s}
+.step::before{content:counter(s);position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1c1814;font-weight:800;display:grid;place-items:center;font-size:16px}
+.step.ok{opacity:.45}
+.step.ok::before{content:"✓";background:var(--green2);color:#fff}
+.scene{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;min-height:64px;padding:2px 0 6px 30px}
+.scene svg{width:54px;height:54px;flex:none}
+.scene .op{font:800 24px/1 Georgia,serif;color:var(--gold);padding:0 2px}
+.scene .tm{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;color:var(--gold)}
+.scene .tm svg{width:40px;height:40px}
+.scene .q{font:800 22px/1 Georgia,serif;color:var(--ink);background:#3a312a;border-radius:10px;padding:6px 8px}
+.step p{margin:2px 0 0;font-size:16.5px;line-height:1.4}
+.step p b{color:var(--gold)}
+.note{background:#2f2a1f;border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:6px}
+.eat{display:block;width:100%;margin-top:14px;border:0;border-radius:16px;padding:16px;font:800 18px/1 inherit;background:var(--green2);color:#fff;cursor:pointer}
+.eat.on{background:#3a312a;color:var(--green)}
+details{margin-top:16px;background:var(--card);border-radius:16px;padding:12px 14px}
+summary{font-weight:700;cursor:pointer}
+details ul{margin:10px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink)}
+details li{margin-bottom:5px}
+details p{font-size:14px;color:var(--muted);margin:8px 0 0}
+.card2{margin-top:12px;background:var(--card);border-radius:18px;padding:6px 14px 8px}
+.card2 h3{margin:12px 0 4px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15.5px;line-height:1.3}
+.chk li:last-child{border-bottom:0}
+.chk li i{width:28px;height:28px;border-radius:9px;border:2.5px solid var(--green);flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:16px;font-weight:800}
+.chk li.on i{background:var(--green2);border-color:var(--green2)}
+.chk li.on span{color:var(--muted);text-decoration:line-through}
+.chk li.love span{color:var(--terra);font-weight:700}
+.chk li.love.on span{color:var(--muted)}
+.install{margin-top:14px;font-size:13px;color:var(--muted);background:var(--card);border-radius:14px;padding:10px 12px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%) translateY(20px);background:var(--gold);color:#1c1814;font-weight:800;border-radius:99px;padding:10px 18px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head><body>
+
+<!-- Drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="milk" viewBox="0 0 64 64"><path d="M20 14h24v8l6 8v28H14V30l6-8z" fill="#f4efe6"/><path d="M20 6h24v8H20z" fill="#5fa8d3"/><rect x="14" y="36" width="36" height="13" fill="#5fa8d3"/><path d="M44 14l6 16" stroke="#cfc6b8" stroke-width="2"/></symbol>
+<symbol id="banana" viewBox="0 0 64 64"><path d="M12 18c3 24 22 36 43 30 3-1 2-5-1-5-16 2-29-9-35-27-1-4-7-3-7 2z" fill="#f2cf3a" stroke="#c99a1a" stroke-width="2"/><path d="M12 18l-3-7 6 2z" fill="#6b4a1e"/><path d="M55 48l4 1-2-4z" fill="#6b4a1e"/></symbol>
+<symbol id="jar" viewBox="0 0 64 64"><rect x="15" y="20" width="34" height="38" rx="7" fill="#b5742f"/><rect x="13" y="11" width="38" height="11" rx="3" fill="#d9472b"/><rect x="19" y="30" width="26" height="16" rx="3" fill="#f2cf3a"/><text x="32" y="42" font-size="9" font-weight="800" text-anchor="middle" fill="#7a3d12" font-family="sans-serif">PB</text></symbol>
+<symbol id="nuts" viewBox="0 0 64 64"><g fill="#ecd3a2" stroke="#b08a4a" stroke-width="2"><path d="M14 26c-7 7-2 18 7 16 4-1 4-5 1-6-3-1-3-6 0-8 4-2-3-5-8-2z"/><path d="M38 18c-7 7-2 18 7 16 4-1 4-5 1-6-3-1-3-6 0-8 4-2-3-5-8-2z"/><path d="M30 38c-7 7-2 18 7 16 4-1 4-5 1-6-3-1-3-6 0-8 4-2-3-5-8-2z"/></g></symbol>
+<symbol id="blender" viewBox="0 0 64 64"><path d="M18 9h28l-4 33H22z" fill="#cfe8f0" stroke="#8fb9c7" stroke-width="2"/><path d="M20.4 24h23.2l-2 18H22.4z" fill="#e9d7a8"/><rect x="16" y="4" width="32" height="6" rx="2" fill="#555"/><path d="M15 42h34l2 17H13z" fill="#3a3a3a"/><circle cx="32" cy="51" r="3.5" fill="#e8b04a"/></symbol>
+<symbol id="glass" viewBox="0 0 64 64"><path d="M17 12h30l-4 46H21z" fill="#e9d7a8"/><path d="M17 12h30l-.6 7H17.6z" fill="#f6ead0"/><path d="M40 2l-7 22" stroke="#d9472b" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="water" viewBox="0 0 64 64"><path d="M18 12h28l-4 46H22z" fill="#5fa8d3" opacity=".85"/><path d="M18 12h28l-.7 8H18.7z" fill="#9fd0ec"/></symbol>
+<symbol id="cup" viewBox="0 0 64 64"><path d="M14 18h36l-4 36H18z" fill="#e8e2d6"/><path d="M15 18h34" stroke="#cfc6b8" stroke-width="3"/><g fill="#fff"><ellipse cx="24" cy="17" rx="3" ry="1.6"/><ellipse cx="32" cy="15" rx="3" ry="1.6"/><ellipse cx="40" cy="17" rx="3" ry="1.6"/><ellipse cx="28" cy="13" rx="3" ry="1.6"/><ellipse cx="36" cy="12" rx="3" ry="1.6"/></g><text x="32" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#8a7a64" font-family="sans-serif">RICE</text></symbol>
+<symbol id="pot" viewBox="0 0 64 64"><path d="M10 28h44v20c0 6-4 10-10 10H20c-6 0-10-4-10-10z" fill="#8a96a3"/><rect x="6" y="24" width="52" height="6" rx="3" fill="#aab4bf"/><rect x="1" y="31" width="9" height="4" rx="2" fill="#555"/><rect x="54" y="31" width="9" height="4" rx="2" fill="#555"/></symbol>
+<symbol id="boil" viewBox="0 0 64 64"><use href="#pot"/><path d="M22 20c-3-4 3-6 0-10M32 20c-3-4 3-6 0-10M42 20c-3-4 3-6 0-10" stroke="#e6e6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M18 60c2-4 4-4 6 0M30 60c2-4 4-4 6 0M42 60c2-4 4-4 6 0" stroke="#f08a3a" stroke-width="3" fill="none"/></symbol>
+<symbol id="lid" viewBox="0 0 64 64"><use href="#pot"/><path d="M7 24c3-9 47-9 50 0z" fill="#c3ccd5"/><rect x="28" y="12" width="8" height="5" rx="2" fill="#555"/><path d="M26 60c2-3 3-3 5 0" stroke="#f08a3a" stroke-width="2.5" fill="none"/></symbol>
+<symbol id="pan" viewBox="0 0 64 64"><ellipse cx="27" cy="38" rx="23" ry="11" fill="#2d2d2d"/><ellipse cx="27" cy="36" rx="19" ry="8" fill="#4a4a4a"/><rect x="48" y="33" width="16" height="6" rx="3" fill="#6b4a1e"/><path d="M16 58c2-4 4-4 6 0M26 58c2-4 4-4 6 0M36 58c2-4 4-4 6 0" stroke="#f08a3a" stroke-width="3" fill="none"/></symbol>
+<symbol id="sauce" viewBox="0 0 64 64"><use href="#pan"/><ellipse cx="27" cy="36" rx="17" ry="6.5" fill="#9a3f22"/><g fill="#6b3a1e"><circle cx="20" cy="35" r="2"/><circle cx="27" cy="37" r="2"/><circle cx="33" cy="34" r="2"/><circle cx="24" cy="33" r="1.6"/></g><g fill="#e9c27a"><rect x="29" y="37" width="4" height="4" rx="1"/><rect x="18" y="37" width="4" height="4" rx="1"/></g></symbol>
+<symbol id="can" viewBox="0 0 64 64"><rect x="14" y="12" width="36" height="44" rx="4" fill="#2e5a9c"/><ellipse cx="32" cy="12" rx="18" ry="4" fill="#c9ced3"/><ellipse cx="32" cy="56" rx="18" ry="3" fill="#24477c"/><rect x="14" y="26" width="36" height="18" fill="#f2cf3a"/><g fill="#a3452a"><ellipse cx="24" cy="35" rx="3.5" ry="2.5"/><ellipse cx="32" cy="33" rx="3.5" ry="2.5"/><ellipse cx="40" cy="36" rx="3.5" ry="2.5"/><ellipse cx="28" cy="39" rx="3.5" ry="2.5"/></g></symbol>
+<symbol id="cheese" viewBox="0 0 64 64"><path d="M6 42L40 16l18 10v16z" fill="#f2c230"/><path d="M6 42h52v10H6z" fill="#e0a91c"/><g fill="#d89a12"><circle cx="38" cy="30" r="3.5"/><circle cx="26" cy="36" r="2.5"/><circle cx="48" cy="34" r="2.5"/><circle cx="20" cy="48" r="2.5"/></g></symbol>
+<symbol id="avo" viewBox="0 0 64 64"><path d="M32 6c-12 0-18 18-18 30 0 12 8 22 18 22s18-10 18-22C50 24 44 6 32 6z" fill="#3d5a2a"/><path d="M32 11c-9 0-14 15-14 25 0 10 6 18 14 18s14-8 14-18C46 26 41 11 32 11z" fill="#cfe08a"/><circle cx="32" cy="40" r="9" fill="#8a5a2b"/></symbol>
+<symbol id="bowl" viewBox="0 0 64 64"><path d="M5 30h54c0 16-12 26-27 26S5 46 5 30z" fill="#e9e2d6"/><path d="M5 30h54" stroke="#cfc6b8" stroke-width="3"/><path d="M20 56h24" stroke="#cfc6b8" stroke-width="4"/></symbol>
+<symbol id="ricebowl" viewBox="0 0 64 64"><path d="M8 30c2-12 46-12 48 0z" fill="#fbf7ee"/><g fill="#a3452a"><ellipse cx="22" cy="25" rx="3.5" ry="2.5"/><ellipse cx="28" cy="21" rx="3.5" ry="2.5"/><ellipse cx="25" cy="28" rx="3.5" ry="2.5"/><ellipse cx="33" cy="25" rx="3.5" ry="2.5"/></g><path d="M38 26c3-6 9-7 12-4-2 3-7 5-12 4z" fill="#9cc25a"/><path d="M36 20l8-4 2 4-8 3z" fill="#f2c230"/><use href="#bowl"/></symbol>
+<symbol id="custard" viewBox="0 0 64 64"><rect x="16" y="8" width="32" height="50" rx="3" fill="#f2cf3a"/><path d="M16 8l6-5h20l6 5z" fill="#e8b92a"/><rect x="16" y="22" width="32" height="12" fill="#2e5a9c"/><text x="32" y="31" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">CUSTARD</text><ellipse cx="32" cy="46" rx="9" ry="5" fill="#fff3b8"/></symbol>
+<symbol id="yellowbowl" viewBox="0 0 64 64"><path d="M8 30c2-10 46-10 48 0z" fill="#f7d66a"/><use href="#bowl"/></symbol>
+<symbol id="apple" viewBox="0 0 64 64"><path d="M32 18c-6-5-20-4-20 12 0 14 10 26 20 22 10 4 20-8 20-22 0-16-14-17-20-12z" fill="#d9472b"/><path d="M32 18c0-6 2-10 5-12" stroke="#6b4a1e" stroke-width="3" fill="none"/><path d="M34 12c6-6 13-3 13-3s-4 8-13 3z" fill="#6a9a3a"/><ellipse cx="22" cy="28" rx="3" ry="6" fill="#ef7a5c"/></symbol>
+<symbol id="mango" viewBox="0 0 64 64"><path d="M18 16c14-10 38 4 36 24-2 18-26 22-38 10C8 42 8 23 18 16z" fill="#f2a23a"/><path d="M18 16c8-6 20-4 26 2-10 0-20 4-26 12z" fill="#8cbf4a"/></symbol>
+<symbol id="board" viewBox="0 0 64 64"><rect x="3" y="36" width="58" height="20" rx="5" fill="#c58b4a"/><circle cx="55" cy="46" r="2.5" fill="#8a5a2b"/><path d="M8 32l30-17 5 5-30 17z" fill="#dfe3e7"/><path d="M38 15l12-7 4 5-11 7z" fill="#333"/><g fill="#f3e3c0"><rect x="14" y="42" width="5" height="5" rx="1"/><rect x="22" y="45" width="5" height="5" rx="1"/><rect x="30" y="41" width="5" height="5" rx="1"/><rect x="38" y="45" width="5" height="5" rx="1"/></g></symbol>
+<symbol id="onion" viewBox="0 0 64 64"><path d="M32 14c-15 10-21 21-17 33 3 9 31 9 34 0 4-12-2-23-17-33z" fill="#b5527a"/><path d="M32 16c-6 8-8 20-5 31M32 16c6 8 8 20 5 31" stroke="#8a3a5c" stroke-width="2" fill="none"/><path d="M32 14l-3-9M32 14l3-9" stroke="#6a8a3a" stroke-width="2.5"/></symbol>
+<symbol id="potato" viewBox="0 0 64 64"><path d="M10 34c0-12 14-18 26-17 12 1 20 8 18 19-2 12-14 15-26 14S10 44 10 34z" fill="#c9a064"/><g fill="#9c7640"><circle cx="22" cy="30" r="1.8"/><circle cx="36" cy="26" r="1.8"/><circle cx="44" cy="38" r="1.8"/><circle cx="28" cy="42" r="1.8"/></g></symbol>
+<symbol id="kettle" viewBox="0 0 64 64"><path d="M14 30c0-9 34-9 34 0v26H14z" fill="#c8643b"/><path d="M48 34l11-7-2 11-9 5z" fill="#c8643b"/><path d="M19 24c0-11 24-11 24 0" stroke="#555" stroke-width="4" fill="none"/><rect x="12" y="54" width="38" height="5" rx="2" fill="#3a3a3a"/><path d="M58 22c-3-3 2-5-1-8M53 20c-3-3 2-5-1-8" stroke="#e6e6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="clock" viewBox="0 0 64 64"><circle cx="32" cy="35" r="24" fill="#f4efe6" stroke="#e8b04a" stroke-width="5"/><rect x="27" y="4" width="10" height="6" rx="2" fill="#e8b04a"/><path d="M32 35V20M32 35l9 6" stroke="#333" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="cube" viewBox="0 0 64 64"><path d="M14 24l10-10h30l-10 10z" fill="#f2c25a"/><rect x="14" y="24" width="30" height="30" rx="2" fill="#e8a22a"/><path d="M44 24l10-10v30l-10 10z" fill="#b8822a"/></symbol>
+<symbol id="soya" viewBox="0 0 64 64"><path d="M14 10h36l4 48H10z" fill="#eef3e6"/><rect x="12" y="10" width="40" height="10" fill="#3f8a66"/><text x="32" y="33" font-size="10" font-weight="800" text-anchor="middle" fill="#3f8a66" font-family="sans-serif">SOYA</text><g fill="#a8743f"><circle cx="22" cy="44" r="2.5"/><circle cx="29" cy="48" r="2.5"/><circle cx="36" cy="43" r="2.5"/><circle cx="42" cy="49" r="2.5"/><circle cx="26" cy="52" r="2"/><circle cx="34" cy="53" r="2"/></g></symbol>
+<symbol id="squeeze" viewBox="0 0 64 64"><circle cx="32" cy="28" r="12" fill="#a8743f"/><path d="M6 22c0-8 8-11 13-7l6 9-5 11c-6 4-14 1-14-6z" fill="#e9b48a"/><path d="M58 22c0-8-8-11-13-7l-6 9 5 11c6 4 14 1 14-6z" fill="#e9b48a"/><g fill="#5fa8d3"><path d="M26 46c0 3 4 3 4 0l-2-5z"/><path d="M34 52c0 3 4 3 4 0l-2-5z"/><path d="M30 58c0 3 4 3 4 0l-2-5z"/></g></symbol>
+<symbol id="sieve" viewBox="0 0 64 64"><path d="M8 24h48c0 14-10 22-24 22S8 38 8 24z" fill="#9aa5b0"/><rect x="2" y="21" width="60" height="5" rx="2.5" fill="#b8c1ca"/><g fill="#6d7884"><circle cx="22" cy="32" r="1.6"/><circle cx="32" cy="34" r="1.6"/><circle cx="42" cy="32" r="1.6"/><circle cx="27" cy="39" r="1.6"/><circle cx="37" cy="39" r="1.6"/></g><g fill="#5fa8d3"><path d="M24 52c0 3 4 3 4 0l-2-5z"/><path d="M36 56c0 3 4 3 4 0l-2-5z"/></g></symbol>
+<symbol id="pastabag" viewBox="0 0 64 64"><path d="M16 6h32l4 52H12z" fill="#e8742a"/><rect x="20" y="16" width="24" height="26" rx="3" fill="#fff3d6"/><g stroke="#e8b04a" stroke-width="3" fill="none"><path d="M23 22l18 0M23 28l18 0M23 34l18 0"/></g><path d="M16 6h32v5H16z" fill="#c2551a"/></symbol>
+<symbol id="plate" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="29" ry="15" fill="#e9e2d6"/><ellipse cx="32" cy="38" rx="21" ry="10" fill="#f3efe4"/><g stroke="#f2cf6a" stroke-width="3" fill="none"><path d="M16 38c4-6 8 6 12 0s8 6 12 0 6 4 8 2"/><path d="M18 42c4-5 8 5 12 0s8 5 12 0"/></g><ellipse cx="32" cy="36" rx="11" ry="5" fill="#9a3f22"/><g fill="#f2c230"><rect x="28" y="32" width="3" height="3"/><rect x="33" y="35" width="3" height="3"/><rect x="30" y="37" width="3" height="3"/></g></symbol>
+<symbol id="butter" viewBox="0 0 64 64"><rect x="9" y="28" width="46" height="22" rx="6" fill="#2e5a9c"/><rect x="7" y="21" width="50" height="9" rx="4" fill="#4a7ac0"/><text x="32" y="43" font-size="8" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">BUTTER</text></symbol>
+<symbol id="spice" viewBox="0 0 64 64"><rect x="22" y="20" width="20" height="38" rx="4" fill="#c8643b"/><rect x="21" y="12" width="22" height="9" rx="2" fill="#e8e2d6"/><g fill="#8a7a64"><circle cx="27" cy="16" r="1.3"/><circle cx="32" cy="16" r="1.3"/><circle cx="37" cy="16" r="1.3"/></g><rect x="25" y="32" width="14" height="12" rx="2" fill="#f2cf3a"/></symbol>
+<symbol id="sun" viewBox="0 0 64 64"><circle cx="32" cy="38" r="13" fill="#f2c230"/><g stroke="#f2a23a" stroke-width="4" stroke-linecap="round"><path d="M32 14v6M14 38H8M56 38h-6M19 25l-4-4M45 25l4-4"/></g><path d="M4 54h56" stroke="#e8742a" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="noon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="#f2cf3a"/><g stroke="#f2cf3a" stroke-width="4" stroke-linecap="round"><path d="M32 6v7M32 51v7M6 32h7M51 32h7M14 14l5 5M45 45l5 5M50 14l-5 5M19 45l-5 5"/></g></symbol>
+<symbol id="moon" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 38A20 20 0 0 1 40 8z" fill="#f3e3b0"/><g fill="#f2cf3a"><circle cx="50" cy="14" r="2"/><circle cx="56" cy="26" r="1.5"/><circle cx="44" cy="22" r="1.2"/></g></symbol>
+</defs></svg>
+
 <div class="wrap">
- <h1>Eat to grow</h1>
- <div class="by">Made with love by Stéphie 💚</div>
+ <div class="top"><div><h1>Eat to grow</h1><div class="by">Made with love by Stéphie 💚</div></div><div class="dayb" id="dayb">Day 1 / 7</div></div>
 
- <!-- TODAY -->
- <section class="pane" id="p-today">
-  <div class="card ring">
-   <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#e3efe6" stroke-width="12"/><circle id="arc" cx="52" cy="52" r="44" fill="none" stroke="#2f6b4f" stroke-width="12" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 52 52)"/></svg>
-   <div><div class="num"><span id="got">0</span> g</div><div class="sub">of <span id="goal">110</span> g protein today</div><div class="msg" id="msg"></div></div>
-  </div>
-  <p style="font-size:13px;color:var(--muted);margin:10px 2px 0">🔥 Energy: to build muscle you also need enough food, about <b>2,500 to 2,800 kcal a day</b>. Eat all 4 meals, every day, even when you're not hungry.</p>
-  <div id="cook"></div>
-  <h2 id="dayname">Today</h2>
-  <p style="color:var(--muted);margin:-4px 0 10px;font-size:14px">Just tick each meal when you've eaten it. Tap “Recipe” to see how to make it.</p>
-  <div class="card" id="meals"></div>
-  <details class="more"><summary>＋ Ate something else?</summary>
-  <div class="cat">My boxes</div><div class="grid" id="g-box"></div>
-  <div class="cat">Plant protein</div><div class="grid" id="g-plant"></div>
-  <div class="cat">Eggs &amp; dairy</div><div class="grid" id="g-egg"></div>
-  <div class="cat">Extras</div><div class="grid" id="g-more"></div>
-  <h2>Extras today</h2>
-  <div class="card"><ul class="log" id="log"></ul></div></details>
-  <h2>Daily habits</h2>
-  <div class="card"><ul class="check" id="habits"></ul></div>
-  <h2>Last 7 days</h2>
-  <div class="card"><div class="week" id="week"></div></div>
-  <div class="set">My weight <input id="kg" type="number" inputmode="numeric" value="61"> kg → goal <b id="goal2">110</b> g/day</div>
- </section>
+ <div class="bar"><div class="l"><span>Protein today</span><span><b id="got">0</b> / <span id="goal">110</span> g</span></div><div class="t"><i id="fill"></i></div></div>
 
- <!-- PLAN -->
- <section class="pane" id="p-plan" hidden>
-  <h2>Your week</h2>
-  <p style="color:var(--muted);margin:0 0 10px;font-size:14px">Cook on Sunday and Wednesday. The other days, just heat a box.</p>
-  <div class="card"><table id="plan"></table></div>
-  <h2>A typical day ≈ 120 g</h2>
-  <div class="card"><table>
-   <tr><td>Breakfast</td><td>Oats, milk, peanut butter, banana, or 3 eggs on toast</td></tr>
-   <tr><td>Lunch</td><td>A box of bolognese, curry or chilli</td></tr>
-   <tr><td>Snack</td><td>Protein shake + banana, or 2 boiled eggs</td></tr>
-   <tr><td>Dinner</td><td>Another box + rice + yoghurt on top</td></tr></table></div>
- </section>
+ <div class="card2" id="todo"></div>
 
- <!-- SHOP -->
- <section class="pane" id="p-shop" hidden>
-  <h2>Shopping list</h2>
-  <p style="color:var(--muted);margin:0 0 10px;font-size:14px">Checkers, Pick n Pay, Spar or Woolworths. Plain soya mince and soya chunks also at Dis-Chem.</p>
-  <div class="card"><ul class="check" id="shop"></ul></div>
-  <p><button class="reset" id="unshop" type="button">Untick everything for next week</button></p>
- </section>
+ <p class="hint">Same 4 meals every day for 7 days. Tap a meal, follow the drawings, tick each step. 👇</p>
+ <div class="btns" id="btns"></div>
+ <div class="meal" id="meal"></div>
 
- <!-- RECIPES -->
- <section class="pane" id="p-rec" hidden>
-  <h2>Your recipes</h2>
-  <div id="recs"></div>
- </section>
+ <details><summary>🛒 Buy again soon</summary>
+  <ul>
+   <li><b>Soya mince</b>: 1 pack lasts about 6 dinners</li>
+   <li><b>Milk</b>: 1 big glass every morning</li>
+   <li><b>Bananas</b> and <b>avocados</b>: when they run out</li>
+   <li><b>Cheese</b>: 1 block lasts about 6 days</li>
+   <li><b>Custard</b>: 1 box lasts about 4 snacks</li>
+  </ul>
+  <p>Everything else (rice, pasta, cans, peanut butter, cashews) lasts more than a week.</p>
+ </details>
 
- <div class="install" id="inst">📱 <b>Put it on your phone:</b> iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap ⋮, then “Add to Home screen” or “Install app”. Your data stays only on your phone.</div>
+ <div class="install" id="inst">📱 <b>Put it on your phone:</b> Android: tap ⋮, then “Add to Home screen”. iPhone: Share, then “Add to Home Screen”.</div>
 </div>
-
-<nav>
- <button type="button" data-p="today" aria-pressed="true"><span>💪</span>Today</button>
- <button type="button" data-p="plan" aria-pressed="false"><span>📅</span>Week</button>
- <button type="button" data-p="shop" aria-pressed="false"><span>🛒</span>Shopping</button>
- <button type="button" data-p="rec" aria-pressed="false"><span>🍲</span>Recipes</button>
-</nav>
 <div class="toast" id="toast"></div>
-<div class="sheet" id="sheet" hidden><div class="in"><button class="x" type="button" id="sx" aria-label="Close">✕</button><div id="sb"></div></div></div>
 
 <script>
-const FOODS={
- box:[["Bolognese box","with spaghetti + cheese",35],["Coconut curry box","with rice",30],["Chilli box","with rice",27],["Lentil dhal box","with rice",23],["Protein breakfast bowl","yoghurt + soya mince",30],["Egg fried rice","3 eggs",25]],
- plant:[["Soya mince","50 g dry",25],["Soya chunks","50 g dry",25],["Red beans","½ can",10],["Lentils","75 g dry",18],["Chickpeas","½ can",10],["Tofu","100 g",13],["Peanut butter","2 tbsp",8],["Oats","60 g",8],["Brown bread","2 slices",8],["Nuts","a handful",6]],
- egg:[["1 egg","",6],["3-egg omelette","",18],["Greek yoghurt","200 g",18],["Amasi / milk","250 ml",8],["Cheese","1 slice, 30 g",7]],
- more:[["Protein shake","1 scoop",22],["Rice","1 plate",5],["Pasta","1 plate",9],["Baked beans","½ can",10]]
-};
-const HAB=["Protein at breakfast","4–5 meals today","Protein shake","2 litres of water","Gym or a good walk","7–8 hours of sleep"];
-const SHOP=["Eggs · 30","Soya mince (plain) · 500 g","Soya chunks · 250 g","Red kidney beans · 3 cans","Chickpeas · 2 cans","Red lentils · 500 g","Greek yoghurt or amasi · 2 × 1 kg","Milk · 3 L","Cheese · 400 g","Peanut butter · 1 jar","Protein sachets","Rice · 2 kg","Spaghetti · 1 kg","Oats or Futurelife · 1 kg","Brown bread · 1 loaf","Tortilla wraps · 1 pack","Onions · 1 kg","Garlic · 1 bulb","Bananas · 10","Frozen mixed veg · 1 kg","Frozen peas · 500 g","Spinach · 1 bag","Lemons · 2","Chopped tomatoes · 4 cans","Tomato paste · 1 tin","Coconut milk · 2 cans","Stock cubes","Curry powder, paprika, cumin, herbs","Oil, salt, pepper"];
-// meals per weekday (0 = Sunday): [what, protein g, recipe index or -1]
-const W=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const M=["Breakfast","Lunch","Snack","Dinner"];
-const PLAN=[
- [["3 eggs on toast",26,-1],["Soya bolognese (fresh!)",35,0],["Protein shake + banana",22,-1],["Coconut curry + rice",30,1]],
- [["Oats with milk, peanut butter, banana",26,6],["Bolognese box",35,0],["Protein shake + banana",22,-1],["Curry box + rice + yoghurt",38,1]],
- [["Protein breakfast bowl",30,4],["Curry box + rice",30,1],["Protein shake + 2 boiled eggs",34,-1],["Bolognese box",35,0]],
- [["3 eggs on toast",26,-1],["Curry box + rice",30,1],["Protein shake + banana",22,-1],["Red bean chilli + rice (fresh!)",27,2]],
- [["Oats with milk, peanut butter, banana",26,6],["Chilli wrap + cheese",34,2],["Yoghurt + banana",18,-1],["Lentil dhal + rice + 2 eggs",35,3]],
- [["Protein breakfast bowl",30,4],["Egg fried rice",25,5],["Protein shake + banana",22,-1],["Chilli box + rice",27,2]],
- [["3 eggs on toast + cheese",33,-1],["Dhal box + rice",23,3],["Protein shake + 2 boiled eggs",34,-1],["Free meal, enjoy!",25,-1]]];
-const COOK={0:["Cook day (about 1 hour)","Make the bolognese and the coconut curry, a big pot of rice, and boil 6 eggs. Keep everything in boxes in the fridge.",[0,1,7,8]],3:["Cook day (about 45 min)","Make the red bean chilli and the lentil dhal for the rest of the week.",[2,3]]};
-const RECS=[
- {n:"Soya bolognese",p:"≈ 35 g / box",img:"bolo.jpg",ing:"For 4 boxes · 200 g soya mince · 2 onions · 3 garlic cloves · 2 cans chopped tomatoes · 2 tbsp tomato paste · 2 stock cubes · 1 tsp paprika · 1 tsp mixed herbs · 2 tbsp oil · 400 g spaghetti · cheese",s:["Put the soya mince in a big bowl. Pour 500 ml of boiling water on it with 1 stock cube. Wait 10 minutes: it swells and becomes soft.","Squeeze the soya mince hard with your hands over the sink to remove all the water. This is the secret: then it takes all the taste of the sauce.","Chop the onions and the garlic. In a big pan, heat the oil on medium heat and cook them 3 minutes, stirring.","Add the soya mince. Cook 5 minutes, stirring, until it is a bit golden.","Add the tomatoes, the tomato paste, the second stock cube (crumbled), the paprika, the herbs and 1 glass of water. Cook 15 minutes on low heat, stirring from time to time.","Meanwhile, boil a big pot of salted water and cook the spaghetti for the time written on the pack. Drain.","Mix the spaghetti with the sauce and share into 4 boxes. Keep them in the fridge (4 days max). Add grated cheese when you eat."]},
- {n:"Coconut curry “chicken”",e:"🍛",p:"≈ 30 g / box",col:"linear-gradient(135deg,#d9a441,#c8643b)",ing:"For 4 boxes · 250 g soya chunks · 1 onion · 2 garlic cloves · 2 tbsp curry powder · 1 can coconut milk · 1 can chopped tomatoes · 2 handfuls frozen veg · 1 stock cube · 2 tbsp oil · serve with rice",s:["Put the soya chunks in a big bowl with 750 ml of boiling water and the stock cube. Wait 10 minutes.","Squeeze the chunks well with your hands to remove the water.","Chop the onion and garlic. Heat the oil in a big pan and cook them 3 minutes until golden.","Add the chunks and the curry powder. Cook 5 minutes, stirring.","Add the tomatoes, the coconut milk and the frozen veg. Cook 15 minutes on low heat.","Share into 4 boxes with rice (see “Rice for the week”). Fridge, 4 days max."]},
- {n:"Red bean chilli",e:"🌶️",p:"≈ 27 g / box",col:"linear-gradient(135deg,#b4442f,#7a2b22)",ing:"For 4 boxes · 100 g soya mince · 2 cans red kidney beans · 1 onion · 2 garlic cloves · 1 can chopped tomatoes · 1 tsp cumin · 1 tsp paprika · a little chilli · 1 stock cube · 2 tbsp oil · rice or wraps",s:["Soak the soya mince 10 minutes in 300 ml of boiling water with the stock cube, then squeeze it well.","Chop the onion and garlic, cook them 3 minutes in the oil.","Add the soya mince and the spices, cook 5 minutes, stirring.","Open the beans, pour them into a sieve and rinse them with water. Add them to the pan with the tomatoes.","Cook 15 minutes on low heat. Share into 4 boxes with rice, or eat in a wrap with cheese."]},
- {n:"Lentil dhal",e:"🥘",p:"≈ 30 g with 2 eggs",col:"linear-gradient(135deg,#e2a23a,#b8722a)",ing:"For 4 boxes · 300 g red lentils · 1 onion · 2 garlic cloves · 2 tbsp curry powder · 900 ml water (or 1 can coconut milk + 500 ml water) · 2 handfuls spinach · ½ lemon · 2 tbsp oil · rice + yoghurt or 2 boiled eggs",s:["Put the lentils in a sieve and rinse them under cold water.","Chop the onion and garlic. Cook them 3 minutes in the oil with the curry powder.","Add the lentils and the water. Bring to the boil, then cook 20 minutes on low heat. Stir often so it doesn't stick: it becomes creamy.","At the end, add the spinach (it melts in 1 minute) and the lemon juice.","Share into 4 boxes with rice. Add yoghurt or 2 boiled eggs when you eat."]},
- {n:"Stéphie's protein breakfast bowl",p:"≈ 30 g",img:"bowl.jpg",ing:"200 g Greek yoghurt · 2 tbsp fine soya mince · 1 tbsp chia seeds · 3 tbsp water · 1 banana or any fruit",s:["CHIA: put the chia seeds in a glass with 3 tbsp of water. Stir. Leave 20 minutes: they swell and become like a jelly.","SOYA: in a bowl, mix the soya mince into the yoghurt. Leave 20 minutes too: the soya swells and becomes soft.","Mix the swollen chia into the yoghurt.","Cut the banana or the fruit on top. Ready!","💡 Easiest: prepare it in the evening, right after the gym, and keep it in the fridge. In the morning, just add the fruit."]},
- {n:"Egg fried rice",e:"🍳",p:"≈ 25 g",col:"linear-gradient(135deg,#e7c25a,#c58b2b)",ing:"3 eggs · 1 bowl of cooked rice (from the fridge) · 1 handful frozen peas · 1 tbsp oil · salt, pepper",s:["Heat the oil in a pan on medium-high heat.","Add the rice and the peas. Cook 3 minutes, stirring.","Push everything to one side of the pan. Break the 3 eggs on the empty side and stir them with a spoon until cooked (about 1 minute).","Mix everything together, add salt and pepper. Eat hot."]},
- {n:"Peanut butter oats",e:"🥣",p:"≈ 26 g",col:"linear-gradient(135deg,#c9a36b,#8a6436)",ing:"60 g oats (about 6 tbsp) · 300 ml milk · 2 tbsp peanut butter · 1 banana",s:["Put the oats and the milk in a small pot on low heat.","Cook 5 minutes, stirring, until thick. (Or: 2 minutes in the microwave in a big bowl.)","Add the peanut butter and the sliced banana on top."]},
- {n:"Rice for the week",e:"🍚",p:"base",col:"linear-gradient(135deg,#9fb8a6,#5f7f6c)",ing:"2 cups of rice · 4 cups of water · 1 pinch of salt",s:["Put the rice, the water and the salt in a pot. Bring to the boil.","As soon as it boils: put the lid on, turn the heat to the lowest, and cook 15 minutes. Don't open the lid.","Turn off the heat and leave 5 more minutes with the lid on.","Let it cool, then keep it in a box in the fridge (4 days max). Use it for all your meals."]},
- {n:"Boiled eggs",e:"🥚",p:"6 g / egg",col:"linear-gradient(135deg,#e9d8a6,#c9a24a)",ing:"6 eggs · water",s:["Put the eggs in a pot, cover them with cold water.","Bring to the boil, then cook 10 minutes.","Put them in cold water to cool, then keep them in the fridge (with the shell) for up to 5 days."]}];
+// Scene tokens: icon id, "+", "→", "t:10 min" (timer), "q:½" (big text)
+const MEALS=[
+ {k:"Breakfast",icon:"sun",name:"Power shake",time:"3 min",p:23,
+  need:[["milk","Milk","1 big glass"],["banana","Banana","1"],["jar","Peanut butter","2 big spoons"],["nuts","Cashews","1 small handful"],["blender","Blender",""]],
+  steps:[
+   [["milk","→","blender"],"Pour <b>1 big glass of milk</b> into the blender."],
+   [["banana","→","blender"],"Peel <b>the banana</b>, break it in 3 pieces, put it in."],
+   [["jar","+","nuts","→","blender"],"Add <b>2 big spoons of peanut butter</b> and <b>a small handful of cashews</b>."],
+   [["blender","t:30 sec"],"Close the lid. <b>Blend 30 seconds</b> until it's smooth."],
+   [["glass"],"Pour into a big glass and <b>drink it all</b>. 💪"]],
+  note:"No blender? Mash the banana with a fork in a big glass, mix in the peanut butter with a little milk, add the rest of the milk and stir hard. Eat the cashews on the side."},
+ {k:"Lunch",icon:"noon",name:"Rice & beans bowl",time:"20 min",p:30,
+  need:[["cup","Rice","½ cup"],["can","Beans or chickpeas","1 can"],["butter","Butter","1 spoon"],["cheese","Cheese","1 small piece"],["avo","Avocado","½"]],
+  steps:[
+   [["cup","+","water","→","pot"],"In a small pot: <b>½ cup of rice</b> + <b>1 cup of water</b> + a pinch of salt."],
+   [["boil","→","lid","t:15 min"],"Heat it. <b>When it boils</b>: lid on, smallest heat, <b>15 minutes</b>. Don't open!"],
+   [["can","→","pan","t:5 min"],"Meanwhile, open <b>1 can</b>. Beans (Pot O' Gold): pour it all in a small pan. Chickpeas: drain the water first. <b>Heat 5 minutes</b>, stir."],
+   [["lid","→","bowl","+","butter"],"Turn off the rice. Put it in a big bowl with <b>1 spoon of butter</b>. Pour the hot beans on top."],
+   [["cheese","+","avo","→","ricebowl"],"Cut <b>the cheese</b> in small pieces on top, add <b>½ avocado</b> in slices, a little salt. <b>Eat it hot!</b>"]],
+  note:"Keep the other half of the avocado with its stone in it, in the fridge, for tomorrow."},
+ {k:"Snack",icon:"banana",name:"Sweet snack",time:"2 min",p:12,
+  need:[["custard","Custard","1 glass"],["apple","1 fruit","banana, apple or mango"],["nuts","Cashews","1 handful"]],
+  steps:[
+   [["custard","→","yellowbowl"],"Pour <b>1 glass of custard</b> into a bowl."],
+   [["apple","+","mango","→","board"],"Cut <b>1 fruit</b> in small pieces (banana, apple or mango) and put it on the custard."],
+   [["nuts","→","yellowbowl"],"Add <b>a handful of cashews</b> on top. Enjoy!"]],
+  note:"No more custard? An apple in slices + 2 spoons of peanut butter + the cashews."},
+ {k:"Dinner",icon:"moon",name:"Stéphie's bolognese",time:"30 min",p:50,
+  need:[["soya","Soya mince","1 cup"],["cube","Stock cube","1"],["onion","Onion","1"],["potato","Potato","1"],["can","Koo","½ can"],["pastabag","Pasta","1 big handful"],["butter","Butter","1 spoon"],["spice","Spices","1 pinch"],["cheese","Cheese","1 small piece"]],
+  steps:[
+   [["soya","+","cube","+","kettle","→","bowl","t:10 min"],"Boil the kettle. In a bowl: <b>1 cup of soya mince</b> + <b>1 stock cube</b> + <b>1 big glass of boiling water</b>. <b>Wait 10 minutes.</b>"],
+   [["boil"],"Fill a big pot with water + salt. Put it on <b>high heat</b> (for the pasta)."],
+   [["onion","+","potato","→","board"],"Cut <b>the onion</b> and <b>the potato</b> in very small pieces."],
+   [["butter","+","onion","→","pan","t:3 min"],"Frying pan, medium heat: <b>1 spoon of butter</b> + the onion. <b>3 minutes</b>, stir."],
+   [["squeeze","→","pan","t:5 min"],"<b>Squeeze the soya hard</b> with your hands over the sink. Put it in the pan. <b>5 minutes</b>, stir."],
+   [["can","+","potato","+","spice","→","sauce","t:15 min"],"Add <b>½ can of Koo</b>, the potato, <b>a pinch of spices</b> and <b>½ glass of water</b>. Small heat, <b>15 minutes</b>, stir sometimes."],
+   [["pastabag","→","boil","→","sieve"],"Water boils? <b>Pasta in.</b> Cook the time written on the pack, then drain in the sieve."],
+   [["plate","+","cheese"],"Pasta on the plate, <b>the sauce on top</b>, <b>cheese on top</b>. Well done, chef! 💪"]],
+  note:"Put the other ½ can of Koo in a closed box in the fridge for tomorrow."}];
+
+const DAILY=[["💛","Every morning: be sweet to Stéphie and remind her how extraordinary she is","love"],["🥤","Breakfast shake"],["🍽️","Eat all 4 meals"],["🏋️","Gym"],["🚶","Walk (30 minutes or more)"],["😴","Sleep well: 7 to 8 hours"]];
+const GOALS=[["🚗","Sign up at a driving school and get my licence"],["🇪🇺","Check the papers for my Europe (Schengen) visa"]];
 const $=id=>document.getElementById(id);
-const K="etg1";let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
-S.days=S.days||{};S.shop=S.shop||{};S.kg=S.kg||61;
+const K="etg2";let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+S.days=S.days||{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const dkey=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 let T=dkey(new Date());
-const day=()=>{const d=S.days[T]=S.days[T]||{log:[],hab:{}};d.meal=d.meal||{};return d};
-const wd=()=>new Date(T+"T12:00:00").getDay();
-const tot=(dd,k)=>{if(!dd)return 0;let g=dd.log.reduce((a,x)=>a+x[1],0);const P=PLAN[k];for(const i in (dd.meal||{}))if(dd.meal[i]&&P[i])g+=P[i][1];return g};
-const goal=()=>Math.round(S.kg*1.8/5)*5;
-function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1400)}
-function foods(){for(const k in FOODS){$("g-"+k).innerHTML="";FOODS[k].forEach(([n,q,p])=>{const b=document.createElement("button");b.type="button";b.className="food"+(k==="box"?" box":"");b.innerHTML=`<span></span><b>+${p} g</b>`;b.querySelector("span").innerHTML=n+(q?`<small>${q}</small>`:"");b.onclick=()=>{day().log.push([n,p]);save();render();toast(`+${p} g · ${n}`)};$("g-"+k).appendChild(b)})}}
-function render(){const D=day(),G=goal(),k=wd(),got=tot(D,k);
- $("dayname").textContent=W[k]+"'s plan";
- const C=COOK[k];$("cook").innerHTML=C?`<div class="cook"><b>🔥 ${C[0]}</b>${C[1]} ${C[2].map(i=>`<a data-r="${i}">${RECS[i].n}</a>`).join(" · ")}</div>`:"";
- $("meals").innerHTML=PLAN[k].map(([t,p,r],i)=>`<div class="meal${D.meal[i]?" on":""}"><button class="tick" type="button" data-m="${i}" aria-label="Done">✓</button><div class="t"><div class="w">${M[i]}</div><div class="d">${t}</div><span class="p">${p} g protein</span>${r>=0?`<a data-r="${r}">Recipe ›</a>`:""}</div></div>`).join("");
- document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const i=b.dataset.m;D.meal[i]=!D.meal[i];save();render();if(D.meal[i])toast(`+${PLAN[k][i][1]} g · well done!`)});
- document.querySelectorAll("#cook [data-r],#meals [data-r]").forEach(a=>a.onclick=()=>showRec(+a.dataset.r));
- $("got").textContent=got;$("goal").textContent=G;$("goal2").textContent=G;
- $("arc").setAttribute("stroke-dashoffset",276.5*(1-Math.min(1,got/G)));
- $("msg").textContent=got>=G?"Goal reached. Well done! 💪":got>=G*.6?`Only ${G-got} g to go`:got>0?"Good start, keep going":"Start with a protein breakfast";
- const L=$("log");L.innerHTML="";if(!D.log.length)L.innerHTML='<li style="color:var(--muted)">Nothing extra today.</li>';
- D.log.forEach(([n,p],i)=>{const li=document.createElement("li");li.innerHTML=`<span></span><span><b>${p} g</b> <button type="button" aria-label="Remove">×</button></span>`;li.firstChild.textContent=n;li.querySelector("button").onclick=()=>{D.log.splice(i,1);save();render()};L.appendChild(li)});
- const H=$("habits");H.innerHTML="";HAB.forEach((h,i)=>{const li=document.createElement("li");if(D.hab[i])li.className="on";li.innerHTML=`<i>✓</i><span>${h}</span>`;li.onclick=()=>{D.hab[i]=!D.hab[i];save();render()};H.appendChild(li)});
- const Wk=$("week");Wk.innerHTML="";for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const dd=S.days[dkey(d)],g=tot(dd,d.getDay());const c=document.createElement("div");c.innerHTML=`<span>${g||""}</span><i class="${g<G?"low":""}" style="height:${Math.max(3,Math.min(60,g/G*60))}px"></i><span>${"SMTWTFS"[d.getDay()]}</span>`;Wk.appendChild(c)}
- $("plan").innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===k?"today":""}"><td>${W[i]}${COOK[i]?" 🔥":""}</td><td>${PLAN[i].map(m=>m[0]).join(" · ")}</td></tr>`).join("");
- const Sh=$("shop");Sh.innerHTML="";SHOP.forEach((s,i)=>{const li=document.createElement("li");if(S.shop[i])li.className="on";li.innerHTML=`<i>✓</i><span>${s}</span>`;li.onclick=()=>{S.shop[i]=!S.shop[i];save();render()};Sh.appendChild(li)});
+if(!S.start){S.start=T;save()}
+const day=()=>{const d=S.days[T]=S.days[T]||{eat:{},st:{}};d.hab=d.hab||{};return d};
+S.goals=S.goals||{};
+const ic=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+function scene(tokens){return tokens.map(t=>{
+ if(t==="+"||t==="→")return `<span class="op">${t}</span>`;
+ if(t.startsWith("t:"))return `<span class="tm">${ic("clock")}${t.slice(2)}</span>`;
+ if(t.startsWith("q:"))return `<span class="q">${t.slice(2)}</span>`;
+ return ic(t)}).join("")}
+function auto(){const h=new Date().getHours();return h<10?0:h<15?1:h<18?2:3}
+let cur=auto();
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+function render(){
+ const D=day();
+ const n=Math.floor((new Date(T)-new Date(S.start))/864e5)+1;
+ $("dayb").textContent=n<=7?`Day ${n} / 7`:`Day ${n} 🔥`;
+ const got=MEALS.reduce((a,m,i)=>a+(D.eat[i]?m.p:0),0),G=110;
+ $("got").textContent=got;$("goal").textContent=G;$("fill").style.width=Math.min(100,got/G*100)+"%";
+ $("todo").innerHTML=`<h3>Every day · tick it</h3><ul class="chk">${DAILY.map(([e,t,c],i)=>`<li class="${c||""}${D.hab[i]?" on":""}" data-h="${i}"><i>${D.hab[i]?"✓":""}</i><span>${e} ${t}</span></li>`).join("")}</ul>
+ <h3>My big goals</h3><ul class="chk">${GOALS.map(([e,t],i)=>`<li class="${S.goals[i]?"on":""}" data-g="${i}"><i>${S.goals[i]?"✓":""}</i><span>${e} ${t}</span></li>`).join("")}</ul>`;
+ document.querySelectorAll("[data-h]").forEach(li=>li.onclick=()=>{const i=li.dataset.h;D.hab[i]=!D.hab[i];save();render();if(D.hab[i]&&i==="0")toast("She'll love it 💛")});
+ document.querySelectorAll("[data-g]").forEach(li=>li.onclick=()=>{const i=li.dataset.g;S.goals[i]=!S.goals[i];save();render();if(S.goals[i])toast("Proud of you! 🔥")});
+ $("btns").innerHTML=MEALS.map((m,i)=>`<button type="button" class="mb${D.eat[i]?" done":""}" data-i="${i}" aria-pressed="${i===cur}">${ic(m.icon)}<span class="n">${m.k}</span><span class="s">${m.name}</span></button>`).join("");
+ document.querySelectorAll(".mb").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();$("meal").scrollIntoView({behavior:"smooth",block:"start"})});
+ const m=MEALS[cur],st=D.st[cur]||{};
+ $("meal").innerHTML=`<h2>${m.name}</h2><div class="tags"><span class="tag p">≈ ${m.p} g protein</span><span class="tag">⏱ ${m.time}</span></div>
+ <h3>What you need</h3><div class="need">${m.need.map(([i,a,q])=>`<div>${ic(i)}<b>${a}</b>${q}</div>`).join("")}</div>
+ <h3>Step by step · tap when done</h3><ol class="steps">${m.steps.map(([s,t],j)=>`<li class="step${st[j]?" ok":""}" data-j="${j}"><div class="scene">${scene(s)}</div><p>${t}</p></li>`).join("")}</ol>
+ ${m.note?`<div class="note">💡 ${m.note}</div>`:""}
+ <button type="button" class="eat${D.eat[cur]?" on":""}" id="eat">${D.eat[cur]?"✓ Eaten! Tap to undo":"I ate it ✓"}</button>`;
+ document.querySelectorAll(".step").forEach(li=>li.onclick=()=>{const j=li.dataset.j;D.st[cur]=D.st[cur]||{};D.st[cur][j]=!D.st[cur][j];save();li.classList.toggle("ok")});
+ $("eat").onclick=()=>{D.eat[cur]=!D.eat[cur];save();if(D.eat[cur])toast(`+${m.p} g protein · well done! 💪`);render()};
 }
-const recHTML=r=>`<div class="card rec">${r.img?`<img src="${r.img}" alt="${r.n}" loading="lazy">`:`<div class="ph" style="background:${r.col}"><span style="font-size:54px;line-height:1">${r.e||"🍲"}</span><span style="margin-top:6px">${r.n}</span></div>`}<h3>${r.n}</h3><span class="p">${r.p}</span><p class="ing">${r.ing}</p><ol>${r.s.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;
-$("recs").innerHTML=RECS.map(recHTML).join("");
-function showRec(i){$("sb").innerHTML=recHTML(RECS[i]);$("sheet").hidden=false}
-$("sx").onclick=()=>$("sheet").hidden=true;$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").hidden=true};
-$("kg").value=S.kg;$("kg").oninput=e=>{const v=+e.target.value;if(v>30&&v<200){S.kg=v;save();render()}};
-$("unshop").onclick=()=>{S.shop={};save();render();toast("List ready for next week")};
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!=="p-"+b.dataset.p);scrollTo(0,0)});
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)$("inst").hidden=true;
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const n=dkey(new Date());if(n!==T){T=n;render()}}});
-foods();render();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const n=dkey(new Date());if(n!==T){T=n;cur=auto();render()}}});
+render();
 </script>
 </body></html>
