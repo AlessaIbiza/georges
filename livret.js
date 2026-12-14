@@ -107,17 +107,50 @@ function build(ym){
  return P.join("");
 }
 
+
+// Le PDF : chaque page du livret est photographiée telle qu'on la voit à l'écran, puis assemblée en PDF
+const loadJS=src=>new Promise((ok,ko)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+async function makePDF(ym){
+ const btn=document.getElementById("lvP");const old=btn.textContent;btn.disabled=true;btn.textContent="✦ Je prépare…";
+ try{
+  await loadJS("/lib/html2canvas.min.js");
+  await loadJS("/lib/jspdf.umd.min.js");
+  try{await document.fonts.ready}catch(_){}
+  const src=[...document.querySelectorAll("#livret .lv-page")];
+  const stage=document.createElement("div");stage.id="lvCap";document.getElementById("livretO").appendChild(stage);
+  const {jsPDF}=window.jspdf;let pdf=null;
+  for(let i=0;i<src.length;i++){
+   const pg=src[i].cloneNode(true);pg.classList.add("lv-capp");stage.innerHTML="";stage.appendChild(pg);
+   const cv=await html2canvas(pg,{scale:2.5,backgroundColor:"#0d0816",useCORS:true,logging:false});
+   const w=148,hmm=Math.max(210,w*cv.height/cv.width);
+   if(!pdf)pdf=new jsPDF({unit:"mm",format:[w,hmm],orientation:"portrait"});else pdf.addPage([w,hmm],"portrait");
+   pdf.setFillColor(13,8,22);pdf.rect(0,0,w,hmm,"F");
+   const ih=w*cv.height/cv.width;pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,(hmm-ih)/2,w,ih);
+   btn.textContent="✦ "+(i+1)+" / "+src.length;}
+  stage.remove();
+  const [y,m]=ym.split("-");const name="Mon livret de "+MOIS[+m-1]+" "+y+".pdf";
+  const blob=pdf.output("blob");const file=new File([blob],name,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(_){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+  const cl=document.getElementById("lvClose");if(cl){cl.hidden=false;cl.scrollIntoView({behavior:"smooth",block:"center"})}
+ }catch(e){alert("Je n'arrive pas à préparer le PDF pour l'instant. Vérifie ta connexion et réessaie.")}
+ btn.disabled=false;btn.textContent=old;
+}
 function openLivret(ym){
  let o=document.getElementById("livretO");
  if(!o){o=document.createElement("div");o.id="livretO";document.body.appendChild(o)}
  const now=new Date(),cur=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
  ym=ym||cur;
  const vh=L("vivant",{})||{};const months=[...new Set(Object.keys(vh).map(k=>k.slice(0,7)))].filter(Boolean).sort().reverse();if(!months.includes(cur))months.unshift(cur);
- o.innerHTML=`<div class="lv-bar-top"><button type="button" id="lvX">‹ Retour</button><select id="lvM">${months.map(m=>{const [y,mm]=m.split("-");return `<option value="${m}"${m===ym?" selected":""}>${MOIS[+mm-1]} ${y}</option>`}).join("")}</select><button type="button" id="lvP" class="lv-pdf">✦ PDF</button></div><div id="livret">${build(ym)}</div><p class="lv-help">Sur iPhone : touche « ✦ PDF », puis dans la fenêtre d'impression, écarte deux doigts sur l'aperçu, et touche Partager pour garder le PDF.</p>`;
+ o.innerHTML=`<div class="lv-bar-top"><button type="button" id="lvX">‹ Retour</button><select id="lvM">${months.map(m=>{const [y,mm]=m.split("-");return `<option value="${m}"${m===ym?" selected":""}>${MOIS[+mm-1]} ${y}</option>`}).join("")}</select><button type="button" id="lvP" class="lv-pdf">✦ PDF</button></div><div class="lv-info"><b>✦ Ton rituel de fin de mois</b><span>1. Je télécharge mon livret en PDF et je le garde précieusement.<br>2. Je referme mon mois : mes notes de ce mois s'effacent de l'app, pour repartir à zéro le mois suivant. Mon chemin de Gardien et Georges, eux, restent.</span></div><div class="lv-close" id="lvClose" hidden><p>Ton livret est prêt ✨ Tu l'as bien gardé ? Alors tu peux refermer ton mois.</p><div><button type="button" class="lv-gold" id="lvDo">Je referme mon mois</button><button type="button" class="lv-ghost" id="lvLater">Plus tard</button></div></div><div id="livret">${build(ym)}</div><p class="lv-help">Touche « ✦ PDF » : ton livret se prépare page par page, puis tu choisis où le garder (Fichiers, Livres, mail…).</p>`;
  o.hidden=false;document.documentElement.classList.add("lv-open");window.scrollTo(0,0);
  document.getElementById("lvX").onclick=()=>{o.hidden=true;document.documentElement.classList.remove("lv-open")};
  document.getElementById("lvM").onchange=e=>openLivret(e.target.value);
- document.getElementById("lvP").onclick=()=>window.print();
+ document.getElementById("lvP").onclick=()=>makePDF(ym);
+ document.getElementById("lvLater").onclick=()=>{document.getElementById("lvClose").hidden=true};
+ document.getElementById("lvDo").onclick=()=>{const [y,mm]=ym.split("-");if(!confirm("Je referme mon mois de "+MOIS[+mm-1]+" ?\n\nMes engagements, manifestations, rêves, messages et gratitudes de ce mois vont s'effacer de l'app. Mon livret PDF, lui, est gardé là où je l'ai enregistré."))return;
+  try{const vh=L("vivant",{})||{};Object.keys(vh).forEach(k=>{if(k.startsWith(ym))delete vh[k]});localStorage.setItem("vivant",JSON.stringify(vh))}catch(e){}
+  alert("Ton mois est refermé ✨ Un nouveau cycle commence.");location.reload()};
 }
 window.openLivret=openLivret;
 
@@ -171,6 +204,19 @@ html.lv-open body{overflow:hidden}
 .lv-mot{display:grid!important;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:16px 18px!important}
 .lv-mot-k{font:700 11px system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
 .lv-mot-t{margin:0;font-size:16.5px;line-height:1.45;font-weight:600}
+#lvCap{position:fixed;left:-10000px;top:0;width:420px;background:#0d0816}
+.lv-capp{width:420px;min-height:596px;margin:0!important;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;border-radius:0!important;border:0!important;box-shadow:none!important;
+ background:radial-gradient(340px 260px at 80% -5%,#5a3318 0%,transparent 62%),radial-gradient(320px 320px at -10% 45%,#2c1850 0%,transparent 60%),radial-gradient(300px 260px at 110% 95%,#3a1d10 0%,transparent 60%),#0d0816!important;padding:44px 34px!important}
+.lv-capp::before{inset:16px!important;border-color:#e9bf7455!important;border-radius:18px!important}
+.lv-capp::after{display:none!important;content:none!important}
+.lv-info{max-width:600px;margin:14px max(18px,calc((100% - 600px)/2)) 0;padding:14px 18px;border-radius:18px;border:1px solid #e9bf7455;background:#f6dfae0d;display:flex;flex-direction:column;gap:6px;font:14px/1.5 var(--b);color:var(--muted)}
+.lv-info b{color:var(--gold2);font-family:var(--t);font-weight:300;font-size:19px;letter-spacing:.03em}
+.lv-close{max-width:600px;margin:14px max(18px,calc((100% - 600px)/2)) 0;padding:18px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(135deg,#2a1745,#1a0f2e);text-align:center}
+.lv-close[hidden]{display:none}
+.lv-close p{margin:0 0 12px;color:var(--gold2);font-family:var(--t);font-size:20px}
+.lv-close div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lv-gold{font:600 15px var(--b);padding:12px 20px;border-radius:999px;border:0;background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606;box-shadow:0 8px 28px -10px #e9a64a}
+.lv-ghost{font:600 15px var(--b);padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold)}
 .lv-grp{display:flex;flex-direction:column;gap:12px;margin:22px 0 0}
 .lv-st{margin:0!important;font-size:13px!important;letter-spacing:.14em!important}
 .lvc>h2{cursor:pointer;position:relative;padding-right:34px!important}
@@ -183,7 +229,7 @@ html.lv-open body{overflow:hidden}
  html.lv-open body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
  html.lv-open,html.lv-open body,#livretO{background:#0d0816!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #livretO{position:static;overflow:visible}
- .lv-bar-top,.lv-help{display:none!important}
+ .lv-bar-top,.lv-help,.lv-info,.lv-close{display:none!important}
  #livret{max-width:none;padding:0;font-size:16px}
  .lv-page{box-sizing:border-box;width:148mm;height:209.5mm;overflow:hidden;margin:0!important;border:0;border-radius:0;box-shadow:none;
   padding:20mm 15mm;display:flex;flex-direction:column;justify-content:center;break-after:page;page-break-after:always;
