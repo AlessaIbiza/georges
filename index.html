@@ -46,6 +46,22 @@
 .lune .pad{padding:16px}
 .jr.rv .rvq{margin:0 0 4px}
 @media (prefers-reduced-motion:reduce){.starbtn svg,.sky .bg circle{animation:none}}
+
+/* Noël */
+.noel .dog svg,.noel .gport svg{overflow:visible}
+.noel .dog{margin-top:40px}
+.noel .bubble{z-index:3}
+.xdeco{position:absolute;inset:0;pointer-events:none;z-index:2}
+.xdeco i{position:absolute;font-style:normal;line-height:1}
+.xdeco .s{color:#f6d67e;text-shadow:0 0 10px rgba(246,214,126,.95);animation:twk 2.6s ease-in-out infinite}
+.xdeco .s1{top:20%;left:12%;font-size:24px}.xdeco .s2{top:24%;right:10%;font-size:18px;animation-delay:.6s}
+.xdeco .s3{top:48%;left:6%;font-size:15px;animation-delay:1.2s}.xdeco .s4{top:48%;right:16%;font-size:20px;animation-delay:.3s}
+.xdeco .s5{top:66%;left:13%;font-size:13px;animation-delay:1.7s}.xdeco .s6{top:64%;right:12%;font-size:15px;animation-delay:.9s}
+.xdeco .s7{top:80%;left:7%;font-size:18px;animation-delay:2s}.xdeco .s8{top:79%;right:6%;font-size:12px;animation-delay:1.4s}
+.xdeco .s9{top:6%;left:44%;font-size:12px;animation-delay:.2s}.xdeco .s10{top:38%;left:22%;font-size:11px;animation-delay:2.3s}
+@keyframes twk{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
 <script>(function(){var B="1795687138";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
@@ -1915,7 +1931,7 @@ const mood=()=>{const m=(S.n+S.j+S.c)/3;return m<25?"sleep":S.n<35?"hungry":m>70
 
 function renderT(say){
   const m=mood(),dog=document.getElementById("dog");
-  dog.innerHTML=gsvg(m)+(m==="sleep"?"":"");
+  dog.innerHTML=xmas(gsvg(m))+(m==="sleep"?"":"");
   dog.classList.toggle("sleep",m==="sleep");
   document.querySelector(".zzz")?.remove();
   if(m==="sleep"){const z=document.createElement("div");z.className="zzz";z.textContent="z z z";dog.parentNode.appendChild(z);}
@@ -2034,8 +2050,32 @@ const GEORGES_SVG=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
 <g fill="#a48a84" opacity=".55"><circle cx="99" cy="108" r=".9"/><circle cx="104" cy="111" r=".7"/><circle cx="96" cy="112" r=".7"/></g>
 <path d="M100 130v5" stroke="#2a1f1a" stroke-width="2" stroke-linecap="round"/>
 <path d="M78 136c8 10 36 10 44 0-2 16-11 24-22 24s-20-8-22-24z" fill="#3b1a1a"/><path d="M90 143c0 18 4 26 10 26s10-8 10-26c-6 3-14 3-20 0z" fill="url(#gTongue)"/><path d="M100 146v16" stroke="#c8607a" stroke-width="1.6" stroke-linecap="round"/></g></g><circle cx="100" cy="100" r="97" fill="none" stroke="#e9c77a" stroke-width="3"/></svg>`;
+
+// ---------- Noël : bonnet et étoiles (du 1er décembre au 6 janvier) ----------
+function isXmas(){const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)}
+function xhat(){return `<g class="xhat"><defs>
+<linearGradient id="hRed" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#ea4a43"/><stop offset=".5" stop-color="#cc2430"/><stop offset="1" stop-color="#860d1c"/></linearGradient>
+<linearGradient id="hFluff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3ede5"/><stop offset="1" stop-color="#cbbdad"/></linearGradient>
+<radialGradient id="hPom" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f1eae1"/><stop offset="1" stop-color="#c9baa9"/></radialGradient>
+<radialGradient id="hShade" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#3a1d0c" stop-opacity=".45"/><stop offset="1" stop-color="#3a1d0c" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(0 22) rotate(-5 100 40) translate(100 44) scale(1.16 1.06) translate(-100 -44)">
+<ellipse cx="100" cy="50" rx="58" ry="8" fill="url(#hShade)"/>
+<path d="M138-16c24 4 38 24 42 52 2 12 2 24 0 34-4-3-9-4-14-3 0-18-3-34-10-46-5-9-11-15-19-19z" fill="#9e1320"/>
+<path d="M150-6c14 10 22 26 26 44" stroke="#ff9e95" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".3"/>
+<path d="M50 40C48 8 72-20 106-22c26-1 46 12 52 34 3 10 3 20 1 28z" fill="url(#hRed)"/>
+<path d="M140 0c8 8 12 20 12 34" stroke="#6a0a14" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>
+<path d="M64 22c4-20 20-33 42-37" stroke="#ff9e95" stroke-width="5" stroke-linecap="round" fill="none" opacity=".42"/>
+<path d="M42 44c-2-7 3-12 10-13 32-7 66-7 98 0 7 1 12 6 10 13-1 6-6 9-12 9-29-6-62-6-92 0-7 1-13-3-14-9z" fill="url(#hFluff)"/>
+<path d="M48 33c3-2 7-2 9 0 3-2 7-2 10 0 3-2 7-2 10-1 3-1 7-1 10 0 3-1 7-1 10 0 3-1 7-1 10 0 3-1 7-1 10 0 3-1 7 0 10 1 3-1 6 0 9 2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+<g fill="url(#hPom)"><circle cx="173" cy="78" r="12"/><circle cx="165" cy="84" r="6.5"/><circle cx="181" cy="85" r="6.5"/><circle cx="173" cy="90" r="6.5"/><circle cx="180" cy="71" r="5.5"/><circle cx="166" cy="71" r="5.5"/></g>
+<ellipse cx="168" cy="74" rx="4" ry="2.8" fill="#fff"/>
+</g>
+</g>`}
+function xmas(svg){if(!isXmas())return svg;xmas.n=(xmas.n||0)+1;const k="x"+xmas.n;const g=xhat().replace(/id="(h[A-Za-z]+)"/g,'id="$1'+k+'"').replace(/url\(#(h[A-Za-z]+)\)/g,"url(#$1"+k+")");return svg.replace(/<\/svg>\s*$/,g+"</svg>")}
+if(isXmas()){document.documentElement.classList.add("noel");const st=document.querySelector(".stage");if(st&&!st.querySelector(".xdeco")){const d=document.createElement("div");d.className="xdeco";d.setAttribute("aria-hidden","true");d.innerHTML='<i class="s s1">✦</i><i class="s s2">✧</i><i class="s s3">✦</i><i class="s s4">✦</i><i class="s s5">✧</i><i class="s s6">✦</i><i class="s s7">✦</i><i class="s s8">✧</i><i class="s s9">✦</i><i class="s s10">✦</i>';st.appendChild(d)}}
 function U(v){U.n=(U.n||0)+1;const n="_"+U.n;return v.replace(/id="(g[A-Za-z]+)"/g,'id="$1'+n+'"').replace(/url\(#(g[A-Za-z]+)\)/g,"url(#$1"+n+")");}
-document.querySelectorAll(".gport").forEach(el=>el.innerHTML=U(GEORGES_SVG));
+document.querySelectorAll(".gport").forEach(el=>el.innerHTML=U(xmas(GEORGES_SVG)));
 // 30 messages de secours, dans la voix de Georges (brouillon à réécrire avec tes mots)
 const SECOURS=[
  "Viens là. Pose ta main sur ton cœur. Je suis juste à côté.",
