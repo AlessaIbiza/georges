@@ -34,6 +34,10 @@ const STOP=new Set("je tu il elle on nous vous ils elles le la les un une des de
 function topWords(texts,n){const c={};texts.forEach(t=>norm(t).replace(/[^a-z\s-]/g," ").split(/\s+/).forEach(w=>{if(w.length>3&&!STOP.has(w))c[w]=(c[w]||0)+1}));
  return Object.entries(c).filter(([,v])=>v>1).sort((a,b)=>b[1]-a[1]).slice(0,n).map(([w])=>w);}
 
+
+// Accord masculin quand la personne a dit « Je suis un Gardien »
+function accord(h){if(GX("f","m")!=="m")return h;
+ [["une Gardienne","un Gardien"],["Gardienne","Gardien"],["Ma chère","Mon cher"],["quand elle ne s'en rend","quand il ne s'en rend"],["Tu es venue","Tu es venu"],["tu es revenue","tu es revenu"],["prête","prêt"],["jugée","jugé"],["guidée","guidé"],["poursuivie","poursuivi"],["être vue","être vu"],["être surprise","être surpris"],["pas seule","pas seul"]].forEach(([a,b])=>{h=h.split(a).join(b)});return h}
 function build(ym){
  const vh=L("vivant",{})||{};const [Y,M]=ym.split("-").map(Number);
  const days=Object.keys(vh).filter(k=>k.startsWith(ym)).sort();
@@ -64,6 +68,9 @@ function build(ym){
  const ouverts=voeux.filter(v=>!v.ok),faits=voeux.filter(v=>v.ok);
 
  const P=[];
+ // une liste longue se range sur plusieurs pages, rien n'est coupé
+ const pages=(kick,h2,intro,items,n,cls)=>{for(let i=0;i<items.length;i+=n){P.push(`<section class="lv-page"><p class="lv-kick">${kick}${i?" (suite)":""}</p>${i?"":`<h2>${h2}</h2>${intro}`}<ul class="lv-list${cls?" "+cls:""}">${items.slice(i,i+n).join("")}</ul></section>`)}};
+ const nuits=days.filter(k=>D(k).nuit&&D(k).nuit.q&&String(D(k).nuit.q).trim()).map(k=>{const nx=new Date(new Date(k+"T12:00:00").getTime()+864e5);const k2=nx.getFullYear()+"-"+String(nx.getMonth()+1).padStart(2,"0")+"-"+String(nx.getDate()).padStart(2,"0");return {k,q:String(D(k).nuit.q).trim(),rv:(vh[k2]&&vh[k2].reve||"").trim()}});
  // couverture
  P.push(`<section class="lv-page lv-cover"><div class="lv-star">✦</div><p class="lv-kick">Mon livret du mois</p><h1>${esc(MNOM.replace(/^./,c=>c.toUpperCase()))} ${Y}</h1><p class="lv-sub">Écrit pour toi par Georges, avec tout ce que tu as vécu, rêvé et semé ce mois-ci.</p><div class="lv-paw">🐾</div></section>`);
  // le mot de Georges
@@ -71,25 +78,27 @@ function build(ym){
   :actifs.length>=8?`Tu es venue me voir ${actifs.length} jours ce mois-ci. Pas tous les jours, et c'est très bien comme ça : la vie n'est pas une ligne droite. Chaque fois que tu es revenue, tu as repris ton pouvoir.`
   :actifs.length?`On s'est vus ${actifs.length} jour${actifs.length>1?"s":""} ce mois-ci. Je ne te juge pas, jamais. Je suis juste heureux de chaque moment que tu t'es offert. Le mois prochain, on fait un pas de plus, ensemble.`
   :`Ce mois-ci, on ne s'est presque pas vus. Ce n'est pas grave : je t'attendais. Ce livret est encore léger, il est prêt à se remplir avec toi.`;
- P.push(`<section class="lv-page"><p class="lv-kick">Le mot de Georges</p><h2>Ma chère Gardienne,</h2><p>${intro}</p><p>${pick(["Je te lis chaque jour, tu sais. Et ce que je vois, c'est quelqu'un qui grandit, même quand elle ne s'en rend pas compte.","Ce livret, c'est ton mois raconté par moi. Lis-le doucement, comme une lettre qu'on garde.","Prends un thé, mets-toi bien, et relis ce que tu as traversé. Tu vas être surprise de tout ce que tu as fait."],seed)}</p><p class="lv-sign">Georges 🐾</p></section>`);
+ P.push(`<section class="lv-page"><p class="lv-kick">Le mot de Georges</p><h2>${PREN()?GX("Ma chère ","Mon cher ")+esc(PREN()):"Ma chère Gardienne"},</h2><p>${intro}</p><p>${pick(["Je te lis chaque jour, tu sais. Et ce que je vois, c'est quelqu'un qui grandit, même quand elle ne s'en rend pas compte.","Ce livret, c'est ton mois raconté par moi. Lis-le doucement, comme une lettre qu'on garde.","Prends un thé, mets-toi bien, et relis ce que tu as traversé. Tu vas être surprise de tout ce que tu as fait."],seed)}</p><p class="lv-sign">Georges 🐾</p></section>`);
  // engagements
  const barres=ritCount.map(([r,lab,n])=>`<div class="lv-bar"><span>${esc(lab.replace(/^./,c=>c.toUpperCase()))}</span><div><i style="width:${Math.round(n/nbJours*100)}%"></i></div><b>${n}</b></div>`).join("");
  let eng=pleins?`Tu as vécu <b>${pleins} journée${pleins>1?"s":""} vivante${pleins>1?"s":""}</b>, avec tes 5 engagements faits${best>1?`, et jusqu'à <b>${best} jours d'affilée</b>`:""}. Bravo, Gardienne.`:`Tu n'as pas encore eu de journée avec tes 5 engagements. Ce n'est pas un échec : c'est ton point de départ.`;
  if(fort&&fort[2])eng+=` Ce que tu as le plus fait : <b>${esc(fort[1])}</b> (${fort[2]} fois). C'est ta force, garde-la.`;
  P.push(`<section class="lv-page"><p class="lv-kick">Mes engagements de Gardienne</p><h2>Ce que tu as fait pour toi et pour le vivant</h2>${barres}<p>${eng}</p>${tama.xp?`<p class="lv-small">Sur ton chemin de Gardienne : ${tama.xp} points de lumière gagnés avec moi.</p>`:""}${syncs?`<p class="lv-small">Et ${syncs} synchronicité${syncs>1?"s":""} repérée${syncs>1?"s":""}. L'univers te parle, et tu l'écoutes.</p>`:""}</section>`);
- // manifestations
- if(voeux.length){P.push(`<section class="lv-page"><p class="lv-kick">Ce que j'ai voulu manifester ✨</p><h2>${voeux.length} intention${voeux.length>1?"s":""} posée${voeux.length>1?"s":""}</h2>
-  ${faits.length?`<p>Et <b>${faits.length} déjà manifestée${faits.length>1?"s":""}</b>. Tu vois ? Ça marche. Ce que tu nourris grandit.</p><ul class="lv-list ok">${faits.map(v=>`<li>« ${esc(v.t)} »<small>${dl(v.k)} · manifesté ✓</small></li>`).join("")}</ul>`:""}
-  ${ouverts.length?`<p>Celles qui sont encore en chemin. Elles ne sont pas en retard : elles arrivent à leur rythme, souvent par une porte que tu n'attendais pas.</p><ul class="lv-list">${ouverts.slice(-4).map(v=>`<li>« ${esc(v.t)} »<small>${dl(v.k)}</small></li>`).join("")}</ul>`:""}</section>`)}
- // rêves
- if(reves.length){P.push(`<section class="lv-page"><p class="lv-kick">Mes rêves 🌙</p><h2>Ce que ton inconscient t'a murmuré</h2><p>Tu as noté <b>${reves.length} rêve${reves.length>1?"s":""}</b> ce mois-ci. Ton inconscient parle en images. Voilà ce qu'il a dit, et ce que j'y lis.</p>
-  ${sym.length?sym.slice(0,3).map(([nom,txt,n])=>`<div class="lv-sym"><b>${esc(nom.replace(/^./,c=>c.toUpperCase()))}</b>${n>1?` <small>revient ${n} fois</small>`:""}<p>${esc(txt)}</p></div>`).join(""):`<p>Tes rêves sont à toi, uniques, sans symbole classique. Relis-les à voix haute : le sens arrive souvent quelques jours plus tard.</p>`}
-  <ul class="lv-list">${[...new Map(reves.map(r=>[r.t,r])).values()].slice(-3).map(r=>`<li>${esc(r.t.length>220?r.t.slice(0,217)+"…":r.t)}<small>${dl(r.k)}</small></li>`).join("")}</ul></section>`)}
+ // manifestations : toutes, celles qui se sont réalisées et celles qui sont encore en chemin
+ if(voeux.length){
+  pages("Ce que j'ai voulu manifester ✨",`${voeux.length} intention${voeux.length>1?"s":""} posée${voeux.length>1?"s":""}`,faits.length?`<p>Et <b>${faits.length} déjà manifestée${faits.length>1?"s":""}</b>. Tu vois ? Ça marche. Ce que tu nourris grandit.</p>`:`<p>Chaque intention posée est une graine. Voilà toutes celles que tu as semées ce mois-ci.</p>`,faits.map(v=>`<li>« ${esc(v.t)} »<small>${dl(v.k)} · manifesté ✓</small></li>`),8,"ok");
+  if(ouverts.length)pages("Encore en chemin 🌱",`${ouverts.length} intention${ouverts.length>1?"s":""} qui arrive${ouverts.length>1?"nt":""}`,`<p>Elles ne sont pas en retard : elles arrivent à leur rythme, souvent par une porte que tu n'attendais pas. Garde-les précieusement.</p>`,ouverts.map(v=>`<li>« ${esc(v.t)} »<small>${dl(v.k)}</small></li>`),8);
+ }
+ // rêves : ce que Georges y lit, puis tous les rêves, puis les questions posées le soir
+ if(reves.length){P.push(`<section class="lv-page"><p class="lv-kick">Mes rêves 🌙</p><h2>Ce que ton inconscient t'a murmuré</h2><p>Tu as noté <b>${reves.length} rêve${reves.length>1?"s":""}</b> ce mois-ci. Ton inconscient parle en images. Voilà ce que j'y lis.</p>
+  ${sym.length?sym.slice(0,3).map(([nom,txt,n])=>`<div class="lv-sym"><b>${esc(nom.replace(/^./,c=>c.toUpperCase()))}</b>${n>1?` <small>revient ${n} fois</small>`:""}<p>${esc(txt)}</p></div>`).join(""):`<p>Tes rêves sont à toi, uniques, sans symbole classique. Relis-les à voix haute : le sens arrive souvent quelques jours plus tard.</p>`}</section>`);
+  pages("Mes rêves 🌙","Tous mes rêves du mois","",reves.map(r=>`<li>${esc(r.t)}<small>${dl(r.k)}</small></li>`),5)}
+ if(nuits.length)pages("Mes questions à Georges pour la nuit 🌙",`${nuits.length} question${nuits.length>1?"s":""} posée${nuits.length>1?"s":""} avant de dormir`,`<p>Le soir, tu m'as confié ce qui t'habitait. Voilà tes questions, et ce que la nuit t'a répondu quand tu l'as noté.</p>`,nuits.map(n=>`<li>« ${esc(n.q)} »<small>${dl(n.k)}</small>${n.rv?`<span class="lv-rep">Et cette nuit-là, tu as rêvé : ${esc(n.rv)}</span>`:""}</li>`),5);
  // intuitions
  if(msgs.length){P.push(`<section class="lv-page"><p class="lv-kick">Mes messages intuitifs</p><h2>Ta petite voix, ce mois-ci</h2><p>Tu l'as écoutée <b>${msgs.length} fois</b>.${motsI.length?` Les mots qui reviennent : <b>${motsI.map(esc).join(", ")}</b>. Ce qui revient, c'est ce qui compte. Ton âme insiste.`:""}</p>
-  <ul class="lv-list">${msgs.slice(-4).map(m=>`<li>${esc(m.t.length>220?m.t.slice(0,217)+"…":m.t)}<small>${dl(m.k)}</small></li>`).join("")}</ul></section>`)}
+  </section>`);pages("Mes messages intuitifs","Tous mes messages","",msgs.map(m=>`<li>${esc(m.t)}<small>${dl(m.k)}</small></li>`),6)}
  // gratitudes
- if(grats.length){P.push(`<section class="lv-page"><p class="lv-kick">Mes gratitudes 🙏</p><h2>${grats.length} merci${grats.length>1?"s":""} à la vie</h2><p>${motsG.length?`Ce qui te remplit le plus : <b>${motsG.map(esc).join(", ")}</b>. Voilà ta vraie abondance.`:"Chaque merci est une graine. Tu en as semé beaucoup."}</p><ul class="lv-list">${[...new Set(grats)].slice(-6).map(g=>`<li>${esc(g)}</li>`).join("")}</ul></section>`)}
+ if(grats.length){P.push(`<section class="lv-page"><p class="lv-kick">Mes gratitudes 🙏</p><h2>${grats.length} merci${grats.length>1?"s":""} à la vie</h2><p>${motsG.length?`Ce qui te remplit le plus : <b>${motsG.map(esc).join(", ")}</b>. Voilà ta vraie abondance.`:"Chaque merci est une graine. Tu en as semé beaucoup."}</p></section>`);pages("Mes gratitudes 🙏","Tous mes mercis","",[...new Set(grats)].map(g=>`<li>${esc(g)}</li>`),10)}
  // défis
  P.push(`<section class="lv-page"><p class="lv-kick">Mes défis</p><h2>${durs.length?"Ce qui a été plus dur":"Ce que tu as traversé"}</h2>
   <p>${durs.length?`Il y a eu des jours lourds, je l'ai senti dans tes mots (${durs.length} fois). La peur, la fatigue, le doute : ils font partie du chemin. Tu n'as rien raté. La vie est un cycle : après l'hiver, le printemps revient toujours, et ce que tu as traversé ce mois-ci a déjà commencé à faire de toi quelqu'un de plus fort.`:`Je n'ai pas senti de grande tempête dans tes mots ce mois-ci. Profite de cette douceur : c'est le moment idéal pour oser un peu plus.`}</p>
@@ -103,8 +112,8 @@ function build(ym){
  if(!grats.length)defis.push("Écrire trois mercis chaque soir avant de dormir.");
  P.push(`<section class="lv-page"><p class="lv-kick">Pour le mois de ${esc(MSUIV)}</p><h2>Tes ${defis.length} petits défis</h2><ol class="lv-def">${defis.map(d=>`<li>${d}</li>`).join("")}</ol></section>`);
  // le passage
- P.push(`<section class="lv-page lv-cover"><div class="lv-star">✦</div><p class="lv-kick">Mois accompli</p><h2>Tu es prête pour ${esc(MSUIV)}.</h2><p>${pick(["Ce mois-ci se referme comme un livre. Tout ce que tu as semé continue de pousser sous la terre, même quand tu ne le vois pas. Fais-toi confiance.","Un cycle se ferme, un autre s'ouvre. Laisse derrière toi ce qui pèse, garde ce qui brille. Le mois prochain t'attend, et moi aussi.","Tu as fait de ton mieux, et ton mieux suffit. Respire. Remercie. Et avance, avec moi, vers ce qui t'attend."],seed+3)}</p><p class="lv-sign">Je t'aime, Gardienne. Georges 🐾</p></section>`);
- return P.join("");
+ P.push(`<section class="lv-page lv-cover"><div class="lv-star">✦</div><p class="lv-kick">Mois accompli</p><h2>Tu es prête pour ${esc(MSUIV)}.</h2><p>${pick(["Ce mois-ci se referme comme un livre. Tout ce que tu as semé continue de pousser sous la terre, même quand tu ne le vois pas. Fais-toi confiance.","Un cycle se ferme, un autre s'ouvre. Laisse derrière toi ce qui pèse, garde ce qui brille. Le mois prochain t'attend, et moi aussi.","Tu as fait de ton mieux, et ton mieux suffit. Respire. Remercie. Et avance, avec moi, vers ce qui t'attend."],seed+3)}</p><p class="lv-sign">Je t'aime${PREN()?", "+esc(PREN()):", Gardienne"}. Georges 🐾</p></section>`);
+ return accord(P.join(""));
 }
 
 
@@ -142,19 +151,23 @@ function openLivret(ym){
  const now=new Date(),cur=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
  ym=ym||cur;
  const vh=L("vivant",{})||{};const months=[...new Set(Object.keys(vh).map(k=>k.slice(0,7)))].filter(Boolean).sort().reverse();if(!months.includes(cur))months.unshift(cur);
- o.innerHTML=`<div class="lv-bar-top"><button type="button" id="lvX">‹ Retour</button><select id="lvM">${months.map(m=>{const [y,mm]=m.split("-");return `<option value="${m}"${m===ym?" selected":""}>${MOIS[+mm-1]} ${y}</option>`}).join("")}</select><button type="button" id="lvP" class="lv-pdf">✦ PDF</button></div><div class="lv-info"><b>✦ Ton rituel de fin de mois</b><span>1. Je télécharge mon livret en PDF et je le garde précieusement.<br>2. Je referme mon mois : mes notes de ce mois s'effacent de l'app, pour repartir à zéro le mois suivant. Mon chemin de Gardien et Georges, eux, restent.</span></div><div class="lv-close" id="lvClose" hidden><p>Ton livret est prêt ✨ Tu l'as bien gardé ? Alors tu peux refermer ton mois.</p><div><button type="button" class="lv-gold" id="lvDo">Je referme mon mois</button><button type="button" class="lv-ghost" id="lvLater">Plus tard</button></div></div><div id="livret">${build(ym)}</div><p class="lv-help">Touche « ✦ PDF » : ton livret se prépare page par page, puis tu choisis où le garder (Fichiers, Livres, mail…).</p>`;
+ o.innerHTML=`<div class="lv-bar-top"><button type="button" id="lvX">‹ Retour</button><select id="lvM">${months.map(m=>{const [y,mm]=m.split("-");return `<option value="${m}"${m===ym?" selected":""}>${MOIS[+mm-1]} ${y}</option>`}).join("")}</select><button type="button" id="lvP" class="lv-pdf">✦ PDF</button></div><div class="lv-steps"><button type="button" id="lvS1" class="lv-gold">① Télécharger mon mois</button><button type="button" id="lvS2" class="lv-ghost">② Vider mon journal</button><span>Ton journal repart à zéro pour le mois suivant. Ton chemin de Gardien et Georges, eux, restent.</span></div><div class="lv-close" id="lvClose" hidden><p>Ton mois est téléchargé ✨ Tu l'as bien gardé ? Alors tu peux vider ton journal.</p><div><button type="button" class="lv-gold" id="lvDo">② Vider mon journal</button><button type="button" class="lv-ghost" id="lvLater">Plus tard</button></div></div><div id="livret">${build(ym)}</div><p class="lv-help">Touche « ✦ PDF » : ton livret se prépare page par page, puis tu choisis où le garder (Fichiers, Livres, mail…).</p>`;
  o.hidden=false;document.documentElement.classList.add("lv-open");window.scrollTo(0,0);
  document.getElementById("lvX").onclick=()=>{o.hidden=true;document.documentElement.classList.remove("lv-open")};
  document.getElementById("lvM").onchange=e=>openLivret(e.target.value);
  document.getElementById("lvP").onclick=()=>makePDF(ym);
  document.getElementById("lvLater").onclick=()=>{document.getElementById("lvClose").hidden=true};
- document.getElementById("lvDo").onclick=()=>{const [y,mm]=ym.split("-");if(!confirm("Je referme mon mois de "+MOIS[+mm-1]+" ?\n\nMes engagements, manifestations, rêves, messages et gratitudes de ce mois vont s'effacer de l'app. Mon livret PDF, lui, est gardé là où je l'ai enregistré."))return;
+ document.getElementById("lvS1").onclick=()=>makePDF(ym);
+ document.getElementById("lvS2").onclick=()=>document.getElementById("lvDo").click();
+ document.getElementById("lvDo").onclick=()=>{const [y,mm]=ym.split("-");if(!confirm("Je vide mon journal de "+MOIS[+mm-1]+" ?\n\nAs-tu bien téléchargé ton mois avant ?\n\nMes engagements, manifestations, rêves, messages et gratitudes de ce mois vont s'effacer de l'app. Mon livret PDF, lui, est gardé là où je l'ai enregistré."))return;
   try{const vh=L("vivant",{})||{};Object.keys(vh).forEach(k=>{if(k.startsWith(ym))delete vh[k]});localStorage.setItem("vivant",JSON.stringify(vh))}catch(e){}
-  alert("Ton mois est refermé ✨ Un nouveau cycle commence.");location.reload()};
+  alert("Ton journal est vidé ✨ Un nouveau cycle commence.");location.reload()};
 }
 window.openLivret=openLivret;
 
 const css=document.createElement("style");css.textContent=`
+.lv-rep{display:block;margin-top:6px;font-style:italic;opacity:.85;font-size:.92em}
+.lv-steps{display:flex;flex-direction:column;gap:10px;margin:12px auto;max-width:440px;padding:0 14px;text-align:center}.lv-steps button{width:100%;padding:14px;font-size:16px}.lv-steps span{font-size:13px;opacity:.8}
 @font-face{font-family:"GC";src:url("/fonts/grandcentral.woff") format("woff");font-display:swap}
 #livretO{--nuit:#0d0816;--card:#1a1028;--line:#3b2a55;--ink:#f7eee0;--muted:#c3b4d3;--gold:#e9bf74;--gold2:#f6dfae;--fire:#f08a3c;--t:"GC",Georgia,serif;--b:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
  position:fixed;inset:0;z-index:9999;overflow:auto;-webkit-overflow-scrolling:touch;color:var(--ink);font:16px/1.6 var(--b);
@@ -257,7 +270,7 @@ function oneP(){const G=document.getElementById("pane-g"),J=document.getElementB
  // le mot de Georges en haut de la page, au lieu de l'écran qui s'ouvre avant
  try{const gm=document.getElementById("gmsg");if(gm&&typeof gMode!=="undefined"&&gMode==="jour")gm.hidden=true;
   const mot=document.createElement("section");mot.className="card lv-mot";
-  mot.innerHTML='<div class="lv-mot-p gport sm"></div><div><div class="lv-mot-k">Le mot de Georges</div><p class="lv-mot-t"></p></div>';
+  mot.innerHTML='<div class="lv-mot-p gport sm"></div><div><div class="lv-mot-k">Le mot de Georges'+(PREN()?" pour "+esc(PREN()):"")+'</div><p class="lv-mot-t"></p></div>';
   mot.querySelector(".lv-mot-t").textContent=(typeof gToday!=="undefined"?gToday:"");
   try{mot.querySelector(".gport").innerHTML=U(xmas(GEORGES_SVG))}catch(_){try{mot.querySelector(".gport").innerHTML=U(GEORGES_SVG)}catch(__){}}
   J.insertBefore(mot,J.firstChild);
@@ -290,12 +303,42 @@ function isTest(){try{if(/[?&]livret=1/.test(location.search))localStorage.setIt
  if(localStorage.getItem("livret_test")==="1")return true;
  const p=(localStorage.getItem("pass_georges")||"")+"|"+(localStorage.getItem("pass_vivant")||"");return /lilithgeorges@gmail\.com/i.test(p)}catch(e){return false}}
 function addEntry(){const pane=document.getElementById("pane-n");if(!pane||document.getElementById("lvEntry"))return;
- const b=document.createElement("button");b.type="button";b.id="lvEntry";b.className="lv-entry";b.innerHTML="📖 Mon livret du mois <small>Georges relit ton mois et t'écrit un petit livret, à garder en PDF (version test)</small>";
+ const b=document.createElement("button");b.type="button";b.id="lvEntry";b.className="lv-entry";b.innerHTML="📖 Télécharger mon mois et vider mon journal <small>Georges t'écrit ton livret du mois en PDF, puis ton journal repart à zéro</small>";
  b.onclick=()=>openLivret();pane.insertBefore(b,pane.firstChild)}
 // Activer / désactiver la version test : toucher 5 fois de suite le titre « Georges » en haut
 (function(){let n=0,t=0;const hook=()=>{const h1=document.querySelector(".apphead h1");if(!h1)return;h1.addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;
  if(n>=5){n=0;let on=false;try{on=localStorage.getItem("livret_test")==="1";if(on)localStorage.removeItem("livret_test");else localStorage.setItem("livret_test","1")}catch(e){}
   alert(on?"Version test désactivée.":"Version test activée ✨");location.reload()}})};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook()})();
-if(isTest()){const go=()=>{addEntry();try{oneP()}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}
+
+// Le prénom : Georges le demande une seule fois, puis le dit de temps en temps (version test)
+function askName(){if(document.getElementById("nmO"))return;let p={};try{p=JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){}
+ const o=document.createElement("div");o.id="nmO";o.innerHTML=`<div class="nm-box"><div class="gport"></div><p class="nm-k">Le mot de Georges</p>
+ <h2>Coucou, moi c'est Georges 🐾</h2><p>Et toi, comment tu t'appelles ? Comme ça, je pourrai te parler vraiment à toi.</p>
+ <input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Ton prénom" value="${esc(p.prenom||"")}">
+ <div class="nm-g"><button type="button" data-g="f" class="${p.genre!=="m"?"on":""}">Je suis une Gardienne</button><button type="button" data-g="m" class="${p.genre==="m"?"on":""}">Je suis un Gardien</button></div>
+ <button type="button" class="nm-ok">C'est moi ✨</button><button type="button" class="nm-later">Plus tard</button>
+ <p class="nm-small">Ton prénom reste dans ton téléphone, rien que pour Georges.</p></div>`;
+ document.body.appendChild(o);try{o.querySelector(".gport").innerHTML=U(xmas(GEORGES_SVG))}catch(_){try{o.querySelector(".gport").innerHTML=U(GEORGES_SVG)}catch(__){}}
+ let g=p.genre==="m"?"m":"f";o.querySelectorAll(".nm-g button").forEach(b=>b.onclick=()=>{g=b.dataset.g;o.querySelectorAll(".nm-g button").forEach(x=>x.classList.toggle("on",x===b))});
+ o.querySelector(".nm-later").onclick=()=>{try{localStorage.setItem("prenom_vu","1")}catch(e){}o.remove()};
+ o.querySelector(".nm-ok").onclick=()=>{const n=o.querySelector("#nmIn").value.trim();if(!n){o.querySelector("#nmIn").focus();return}
+  try{const q=JSON.parse(localStorage.getItem("profil")||"{}")||{};q.prenom=n;q.genre=g;q.sex=g;localStorage.setItem("profil",JSON.stringify(q));localStorage.setItem("prenom_vu","1")}catch(e){}
+  location.reload()}}
+function nameLink(){const pane=document.getElementById("pane-n");if(!pane||document.getElementById("nmEdit"))return;const b=document.createElement("button");b.type="button";b.id="nmEdit";b.className="nm-edit";
+ b.textContent=PREN()?"✏️ "+PREN()+" · "+GX("Gardienne","Gardien")+" (changer)":"✏️ Dire mon prénom à Georges";b.onclick=askName;const e=document.getElementById("lvEntry");if(e)e.after(b);else pane.insertBefore(b,pane.firstChild)}
+(function(){const css=`#nmO{position:fixed;inset:0;z-index:9999;background:rgba(8,4,20,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+#nmO .nm-box{max-width:360px;width:100%;text-align:center;color:#f6ecd6;background:radial-gradient(ellipse at top,#3a2363,#150b2a 70%);border:1px solid #c9a24a;outline:1px solid rgba(201,162,74,.35);outline-offset:4px;border-radius:18px;padding:22px 20px}
+#nmO .gport{width:90px;height:90px;margin:6px auto 0}#nmO .gport svg{width:100%;height:100%;overflow:visible}
+#nmO .nm-k{color:#d9b65c;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:10px 0 2px}
+#nmO h2{font-family:GC,Georgia,serif;font-weight:400;font-size:24px;margin:4px 0 8px;color:#f3d991}
+#nmO p{font-size:15px;line-height:1.45;margin:0 0 12px}
+#nmO input{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px;border:1px solid #c9a24a;background:rgba(255,255,255,.06);color:#fff;text-align:center}
+#nmO .nm-g{display:flex;gap:8px;margin:12px 0}#nmO .nm-g button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid rgba(201,162,74,.5);background:transparent;color:#f6ecd6;font-size:14px}
+#nmO .nm-g button.on{background:rgba(217,182,92,.22);border-color:#f3d991;color:#fff}
+#nmO .nm-ok{width:100%;padding:13px;border:0;border-radius:999px;font-size:16px;font-weight:600;color:#2a1a05;background:linear-gradient(135deg,#f6e0a0,#c9a24a 60%,#a87f2a)}
+#nmO .nm-later{background:none;border:0;color:#cbb98f;margin-top:8px;font-size:14px;text-decoration:underline}
+#nmO .nm-small{font-size:12px;opacity:.7;margin:10px 0 0}
+.nm-edit{display:block;margin:18px auto 8px;background:none;border:1px solid rgba(201,162,74,.5);border-radius:999px;padding:8px 16px;color:inherit;font-size:14px}`;const st=document.createElement("style");st.textContent=css;document.head.appendChild(st)})();
+if(isTest()){const go=()=>{addEntry();try{oneP()}catch(e){};try{nameLink();if(!PREN()&&localStorage.getItem("prenom_vu")!=="1")setTimeout(askName,600)}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}
 })();

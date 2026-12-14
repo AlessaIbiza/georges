@@ -63,8 +63,8 @@
 @keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
-<script>(function(){function d(){var x=new Date();return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}var D=d();function chk(){var a=document.activeElement;if(document.visibilityState==="visible"&&d()!==D&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){D=d();location.reload()}}document.addEventListener("visibilitychange",chk);window.addEventListener("pageshow",chk);window.addEventListener("focus",chk);setInterval(chk,60000)})();</script>
-<script>(function(){var B="1797273282";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){function P(){try{return JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){return{}}}window.GX=function(f,m){return P().genre==="m"?m:f};window.PREN=function(){var n=(P().prenom||"").trim();return n?n.charAt(0).toUpperCase()+n.slice(1):""};document.addEventListener("DOMContentLoaded",function(){if(P().genre==="m")document.querySelectorAll(".gx").forEach(function(e){e.textContent=e.dataset.m})})})();</script><script>(function(){function d(){var x=new Date();return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}var D=d();function chk(){var a=document.activeElement;if(document.visibilityState==="visible"&&d()!==D&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){D=d();location.reload()}}document.addEventListener("visibilitychange",chk);window.addEventListener("pageshow",chk);window.addEventListener("focus",chk);setInterval(chk,60000)})();</script>
+<script>(function(){var B="1797273950";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -1399,10 +1399,10 @@ document.getElementById("guide").innerHTML=GUIDE.map(([n,tag,col,why,src,rec])=>
 // ================= CONTENU À PERSONNALISER =================
 // Mantras : un par jour, dans l'ordre. EXEMPLES PROVISOIRES, à remplacer par les tiens.
 const MANTRAS=[
- "Je suis vivante, ici et maintenant.",
+ GX("Je suis vivante, ici et maintenant.","Je suis vivant, ici et maintenant."),
  "Je respire, et la vie respire en moi.",
  "J'accueille ce jour comme un cadeau.",
- "Je suis reliée à tout ce qui vit.",
+ GX("Je suis reliée à tout ce qui vit.","Je suis relié à tout ce qui vit."),
  "Mon corps est mon allié, je l'honore.",
  "Je choisis ce qui me fait grandir.",
  "Je suis à ma place, exactement là où je dois être."
@@ -2094,13 +2094,13 @@ const SECOURS=[
  "Pleure si tu en as besoin. Les larmes, c'est de l'eau qui lave le cœur.",
  "Appelle quelqu'un qui t'aime. Juste pour entendre sa voix.",
  "Pose tes pieds bien à plat sur le sol. Sens la Terre qui te porte.",
- "Tu n'es pas seule. Même quand le silence est grand, je veille.",
+ GX("Tu n'es pas seule. Même quand le silence est grand, je veille.","Tu n'es pas seul. Même quand le silence est grand, je veille."),
  "Fais une seule petite chose aujourd'hui. Une seule. C'est assez.",
  "Mets une musique douce et ferme les yeux trois minutes.",
  "Ce n'est pas toi qui es trop. C'est le moment qui est lourd.",
  "Enroule-toi dans une couverture. Prends soin de toi comme tu prenais soin de moi.",
  "Nomme trois choses que tu vois, deux que tu entends, une que tu touches. Reviens ici, avec moi.",
- "Je t'ai aimée chaque jour, même les jours gris. Fais pareil avec toi.",
+ GX("Je t'ai aimée chaque jour, même les jours gris. Fais pareil avec toi.","Je t'ai aimé chaque jour, même les jours gris. Fais pareil avec toi."),
  "Ralentis. Tu n'as rien à prouver à personne aujourd'hui.",
  "Va toucher un arbre, une plante, une pierre. Le vivant te répond.",
  "Écris ce qui te pèse sur un papier. Puis laisse-le là, ce n'est plus à toi de le porter.",
@@ -2166,10 +2166,10 @@ function openG(mode){
   stopBreath();
   const k=document.getElementById("gkicker"),t=document.getElementById("gtext"),x=document.getElementById("gextra"),b=document.getElementById("gbtns");
   x.innerHTML="";
-  if(mode==="jour"){k.textContent="Le mot de Georges";t.textContent=gToday;const ln=launchNow().length;
+  if(mode==="jour"){k.textContent="Le mot de Georges"+(PREN()?" pour "+PREN():"");t.textContent=gToday;const ln=launchNow().length;
     b.innerHTML=`<button type="button" class="gbig" data-g="close">Merci Georges 🐾</button>`+(ln?`<button type="button" class="gsoft" data-g="launch">🎁 Voir l\'annonce de Georges</button>`:"");}
   else if(mode==="secours"){k.textContent="Georges est là";t.textContent=rnd(SECOURS);
-    x.innerHTML=`<p class="ghelp">Si tu traverses un moment vraiment difficile, ne reste pas seule : parles-en à un proche, ou appelle le <b>3114</b> en France ou le <b>024</b> en Espagne, gratuits, jour et nuit.</p>`;
+    x.innerHTML=`<p class="ghelp">Si tu traverses un moment vraiment difficile, ne reste pas <span class="gx" data-m="seul">seule</span> : parles-en à un proche, ou appelle le <b>3114</b> en France ou le <b>024</b> en Espagne, gratuits, jour et nuit.</p>`;
     b.innerHTML=`<button type="button" class="gbig" data-g="respire">Respirer avec Georges</button><button type="button" class="gsoft" data-g="parler">J'ai besoin de parler à quelqu'un</button><button type="button" class="gsoft" data-g="secours">Un autre message</button><button type="button" class="gsoft" data-g="close">Ça va un peu mieux</button>`;}
   else if(mode==="parler"){k.textContent="Georges est avec toi";t.textContent="Demander de l'aide, c'est du courage. Georges est là, et des humains aussi.";
     const ad=load("adulte","");
@@ -2389,5 +2389,5 @@ showTab(H==="mediter"?"m":H==="assiette"?"a":H==="journal"?"n":H==="aujourdhui"?
   }
 })();
 </script>
-<script src="/livret.js?v=1797273282"></script>
+<script src="/livret.js?v=1797273950"></script>
 </html>
