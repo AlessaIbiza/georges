@@ -64,7 +64,7 @@
 @media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
 <script>(function(){function P(){try{return JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){return{}}}window.GX=function(f,m){return P().genre==="m"?m:f};window.PREN=function(){var n=(P().prenom||"").trim();return n?n.charAt(0).toUpperCase()+n.slice(1):""};document.addEventListener("DOMContentLoaded",function(){if(P().genre==="m")document.querySelectorAll(".gx").forEach(function(e){e.textContent=e.dataset.m})})})();</script><script>(function(){function d(){var x=new Date();return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}var D=d();function chk(){var a=document.activeElement;if(document.visibilityState==="visible"&&d()!==D&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){D=d();location.reload()}}document.addEventListener("visibilitychange",chk);window.addEventListener("pageshow",chk);window.addEventListener("focus",chk);setInterval(chk,60000)})();</script>
-<script>(function(){var B="1797273950";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){var B="1797278101";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -2389,5 +2389,5 @@ showTab(H==="mediter"?"m":H==="assiette"?"a":H==="journal"?"n":H==="aujourdhui"?
   }
 })();
 </script>
-<script src="/livret.js?v=1797273950"></script>
+<script src="/livret.js?v=1797278101"></script>
 </html>

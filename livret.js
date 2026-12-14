@@ -299,17 +299,13 @@ function oneP(){const G=document.getElementById("pane-g"),J=document.getElementB
  g.querySelector(".lv-st").style.marginTop="0";
 }
 // Version test : le bouton n'apparaît que pour Stéphanie (son e-mail d'accès), ou avec ?livret=1
-function isTest(){try{if(/[?&]livret=1/.test(location.search))localStorage.setItem("livret_test","1");
+function isTest(){return true;/* ouvert à tout le monde le 14/12/2026 */try{if(/[?&]livret=1/.test(location.search))localStorage.setItem("livret_test","1");
  if(localStorage.getItem("livret_test")==="1")return true;
  const p=(localStorage.getItem("pass_georges")||"")+"|"+(localStorage.getItem("pass_vivant")||"");return /lilithgeorges@gmail\.com/i.test(p)}catch(e){return false}}
 function addEntry(){const pane=document.getElementById("pane-n");if(!pane||document.getElementById("lvEntry"))return;
  const b=document.createElement("button");b.type="button";b.id="lvEntry";b.className="lv-entry";b.innerHTML="📖 Télécharger mon mois et vider mon journal <small>Georges t'écrit ton livret du mois en PDF, puis ton journal repart à zéro</small>";
  b.onclick=()=>openLivret();pane.insertBefore(b,pane.firstChild)}
-// Activer / désactiver la version test : toucher 5 fois de suite le titre « Georges » en haut
-(function(){let n=0,t=0;const hook=()=>{const h1=document.querySelector(".apphead h1");if(!h1)return;h1.addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;
- if(n>=5){n=0;let on=false;try{on=localStorage.getItem("livret_test")==="1";if(on)localStorage.removeItem("livret_test");else localStorage.setItem("livret_test","1")}catch(e){}
-  alert(on?"Version test désactivée.":"Version test activée ✨");location.reload()}})};
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook()})();
+
 
 // Le prénom : Georges le demande une seule fois, puis le dit de temps en temps (version test)
 function askName(){if(document.getElementById("nmO"))return;let p={};try{p=JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){}
