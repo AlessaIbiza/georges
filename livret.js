@@ -229,12 +229,12 @@ function oneP(){const G=document.getElementById("pane-g"),J=document.getElementB
  ["xpT","rT","tT"].forEach(id=>{const s=fold(byH(id),false);if(s)c.appendChild(s)});
  // Aujourd'hui : le mot de Georges, le mantra, la promo s'il y en a une, puis mes engagements
  const ls=document.getElementById("launchSlot"),lu=document.getElementById("luneSlot"),anchor=hero||J.firstChild;
- let cur=anchor;[ls,lu,e].forEach(x=>{if(x){cur.after(x);cur=x}});
+ let cur=anchor;[ls,lu,e,c].forEach(x=>{if(x){cur.after(x);cur=x}});
  // Georges : nourrir Georges, me nourrir moi, de quoi j'ai besoin, mon chemin
  const gs=document.createElement("div");gs.className="lv-gsec";
  const bes=document.createElement("div");bes.className="lv-grp";bes.appendChild(lab("💛 De quoi j'ai besoin ?"));
  const gd=G.querySelector("section.gday");if(gd)bes.appendChild(gd);
- [g,m,bes,c].forEach(x=>gs.appendChild(x));
+ [g,bes,m].forEach(x=>gs.appendChild(x));
  G.querySelectorAll(":scope>.stitle").forEach(s=>{if(!s.classList.contains("lv-st"))s.remove()});
  G.appendChild(gs);
  g.querySelector(".lv-st").style.marginTop="0";
