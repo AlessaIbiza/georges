@@ -246,5 +246,10 @@ function isTest(){try{if(/[?&]livret=1/.test(location.search))localStorage.setIt
 function addEntry(){const pane=document.getElementById("pane-n");if(!pane||document.getElementById("lvEntry"))return;
  const b=document.createElement("button");b.type="button";b.id="lvEntry";b.className="lv-entry";b.innerHTML="📖 Mon livret du mois <small>Georges relit ton mois et t'écrit un petit livret, à garder en PDF (version test)</small>";
  b.onclick=()=>openLivret();pane.insertBefore(b,pane.firstChild)}
+// Activer / désactiver la version test : toucher 5 fois de suite le titre « Georges » en haut
+(function(){let n=0,t=0;const hook=()=>{const h1=document.querySelector(".apphead h1");if(!h1)return;h1.addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;
+ if(n>=5){n=0;let on=false;try{on=localStorage.getItem("livret_test")==="1";if(on)localStorage.removeItem("livret_test");else localStorage.setItem("livret_test","1")}catch(e){}
+  alert(on?"Version test désactivée.":"Version test activée ✨");location.reload()}})};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook()})();
 if(isTest()){const go=()=>{addEntry();try{oneP()}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}
 })();
