@@ -63,7 +63,7 @@
 @keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
-<script>(function(){var B="1795687138";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){var B="1797268696";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -854,14 +854,15 @@ details.cat>summary h2+.row,details.cat>summary+.row{border-top:0}
     </section>
 
     <section class="card" aria-labelledby="eatT">
-      <h2 id="eatT">Ajouter ce que j'ai mangé</h2>
-      <div class="eatbox">
+      <h2 id="eatT">Ajouter un aliment</h2>
+      <p class="hint" style="margin:12px 16px 0">Je l'écris moi-même, avec ses valeurs (sur l'emballage ou dans un tableau). Il reste ensuite dans « Mes aliments », je n'ai plus qu'à le cocher.</p>
+      <div class="eatbox" hidden>
         <p class="hint">Écris ton repas comme tu le dirais, en séparant par des virgules. Georges calcule tes protéines tout seul.</p>
         <textarea id="eatQ" placeholder="ex. salade de lentilles, purée de betterave, carottes"></textarea>
         <button type="button" class="go" id="eatGo">Calculer</button>
         <div id="eatRes" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
-      <details class="manual"><summary>Je connais les valeurs exactes de mon aliment</summary>
+      <details class="manual" open><summary>Mon nouvel aliment</summary>
       <form class="add" id="addForm">
         <label class="wide" for="aName">Nom<input id="aName" required placeholder="ex. Houmous maison"></label>
         <label class="wide" for="aPort">Portion<input id="aPort" placeholder="ex. 3 c. à soupe"></label>
