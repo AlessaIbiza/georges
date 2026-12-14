@@ -64,7 +64,7 @@
 @media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
 <script>(function(){function P(){try{return JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){return{}}}window.GX=function(f,m){return P().genre==="m"?m:f};window.PREN=function(){var n=(P().prenom||"").trim();return n?n.charAt(0).toUpperCase()+n.slice(1):""};document.addEventListener("DOMContentLoaded",function(){if(P().genre==="m")document.querySelectorAll(".gx").forEach(function(e){e.textContent=e.dataset.m})})})();</script><script>(function(){function d(){var x=new Date();return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}var D=d();function chk(){var a=document.activeElement;if(document.visibilityState==="visible"&&d()!==D&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){D=d();location.reload()}}document.addEventListener("visibilitychange",chk);window.addEventListener("pageshow",chk);window.addEventListener("focus",chk);setInterval(chk,60000)})();</script>
-<script>(function(){var B="1797278101";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){var B="1797281198";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -168,6 +168,8 @@ h1{font:700 1.7rem/1.1 var(--display);margin:0;text-wrap:balance}
 .ctr button.plus{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
 .ctr .n{min-width:18px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--vitc);outline-offset:2px}
+.acts2{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.edit{background:none;border:0;color:var(--leaf);font:500 .8rem var(--body);cursor:pointer;padding:2px 0;margin-top:2px;text-decoration:underline}.edited{font-size:.72rem;color:var(--muted)}
+form.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0 4px}form.ed label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted)}form.ed .wide{grid-column:1/-1}form.ed input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:500 .95rem var(--body)}form.ed .btns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}form.ed .btns button{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--fg);font:600 .9rem var(--body)}form.ed .btns .ok{background:var(--leaf);color:var(--bg);border:0}
 .del{background:none;border:0;color:var(--iron);font:500 .8rem var(--body);cursor:pointer;padding:2px 0;margin-top:2px}
 form.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 14px}
 form.add label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--muted);min-width:0}
@@ -1029,12 +1031,14 @@ let prof=Object.assign({kg:60,act:"act",sex:"f"},load("profil",{}));
 let st={day:today,c:{}};const s0=load("jour",null);if(s0&&s0.day===today)st.c=s0.c||{};
 let hist=load("hist",{})||{};if(!hist[today])hist[today]={};
 let custom=load("custom",[])||[];
+let edits=load("edits",{})||{};
 const save=()=>store("jour",st),saveH=()=>store("hist",hist),saveP=()=>store("profil",prof);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fmt=x=>x>=10?String(Math.round(x)):String(Math.round(x*10)/10).replace(".",",");
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function goals(){return {fe:prof.sex==="m"?11:18,zn:prof.sex==="m"?14:10,ca:950,c:100,o3:2};}
-function allCats(){return custom.length?[{t:"Mes aliments",custom:true,items:custom}].concat(CATS):CATS;}
+const ED=f=>{const e=edits[f[0]];return e?[f[0]].concat(e):f};
+function allCats(){const C=CATS.map(c=>Object.assign({},c,{items:c.items.map(ED)}));return custom.length?[{t:"Mes aliments",custom:true,items:custom}].concat(C):C;}
 function allFoods(){return allCats().flatMap(c=>c.items);}
 const FOODMAP=()=>Object.fromEntries(allFoods().map(f=>[f[0],f]));
 // kcal par portion (valeurs moyennes Ciqual/USDA, arrondies)
@@ -1058,7 +1062,7 @@ function nutHTML(f){
     f[6]?`<span class="k">calcium ${fmt(f[6])} mg</span>`:"",f[7]?`<span class="c">vit C ${fmt(f[7])} mg</span>`:"",f[8]?`<span class="o">oméga-3 ${fmt(f[8])} g</span>`:""].join("");
 }
 function rowHTML(f,isCustom){const [id,n,p]=f;
-  return `<div class="row" id="r-${id}" data-name="${esc(norm(n))}"><div class="info"><div class="name">${esc(n)}</div><div class="meta">${esc(p||"1 portion")}</div><div class="nut">${nutHTML(f)}</div>${isCustom?`<button type="button" class="del" data-del="${id}">Supprimer</button>`:""}</div>
+  return `<div class="row" id="r-${id}" data-name="${esc(norm(n))}"><div class="info"><div class="name">${esc(n)}</div><div class="meta">${esc(p||"1 portion")}</div><div class="nut">${nutHTML(f)}</div><div class="acts2"><button type="button" class="edit" data-edit="${id}">Modifier</button>${isCustom?`<button type="button" class="del" data-del="${id}">Supprimer</button>`:""}${!isCustom&&edits[id]?`<span class="edited">modifié par moi</span>`:""}</div></div>
     <div class="ctr"><button type="button" aria-label="Retirer ${esc(n)}" data-id="${id}" data-d="-1">−</button><span class="n" id="n-${id}">0</span><button type="button" class="plus" aria-label="Ajouter ${esc(n)}" data-id="${id}" data-d="1">+</button></div></div>`;}
 function build(){
   document.getElementById("cats").innerHTML=allCats().map(c=>`<details class="card cat"${c.custom?" open":""}><summary><h2>${esc(c.t)}<span class="chev"><b class="cn" hidden></b>${c.items.length}</span></h2></summary>${c.items.map(i=>rowHTML(i,c.custom)).join("")}</details>`).join("");
@@ -1075,10 +1079,28 @@ document.getElementById("q").addEventListener("input",filter);
 
 document.getElementById("essList").innerHTML=ESS.map(([k,n,d])=>`<label class="ess" for="e-${k}"><input type="checkbox" id="e-${k}" data-ess="${k}"><div class="info"><div class="name">${n}</div><div class="meta">${d}</div></div><span class="auto" id="a-${k}"></span></label>`).join("");
 
+
+// Modifier les valeurs d'un aliment (les miens, et ceux de Georges : gardé dans ce téléphone)
+function openEdit(id){const f=FOODMAP()[id];if(!f)return;const row=document.getElementById("r-"+id);if(!row)return;
+  const old=row.querySelector("form.ed");if(old){old.remove();return}
+  const isC=custom.some(i=>i[0]===id);const num=x=>x?String(x).replace(".",","):"";
+  const F=[["n","Nom",f[1],1],["po","Portion",f[2]||"",1],["p","Protéines (g)",num(f[3])],["fe","Fer (mg)",num(f[4])],["zn","Zinc (mg)",num(f[5])],["ca","Calcium (mg)",num(f[6])],["c","Vitamine C (mg)",num(f[7])],["o","Oméga-3 (g)",num(f[8])],["k","Calories (kcal)",num(kcalOf(f))]];
+  const fm=document.createElement("form");fm.className="ed";
+  fm.innerHTML=F.map(([k,l,v,w])=>`<label class="${w?"wide":""}">${l}<input name="${k}" value="${esc(v)}"${w?"":' inputmode="decimal"'}></label>`).join("")+`<div class="btns"><button type="submit" class="ok">Enregistrer</button><button type="button" class="no">Annuler</button>${!isC&&edits[id]?`<button type="button" class="back">Valeurs d'origine</button>`:""}</div>`;
+  row.querySelector(".info").appendChild(fm);fm.querySelector("input").focus();
+  fm.querySelector(".no").onclick=()=>fm.remove();
+  const bk=fm.querySelector(".back");if(bk)bk.onclick=()=>{delete edits[id];store("edits",edits);build();toast("Valeurs d'origine remises ✓")};
+  fm.onsubmit=ev=>{ev.preventDefault();const g=k=>fm.elements[k].value.trim(),v=k=>parseFloat(g(k).replace(",","."))||0;
+    const vals=[g("n")||f[1],g("po"),v("p"),v("fe"),v("zn"),v("ca"),v("c"),v("o"),v("k")];
+    if(isC){custom=custom.map(i=>i[0]===id?[id].concat(vals):i);store("custom",custom)}else{edits[id]=vals;store("edits",edits)}
+    build();toast("Aliment modifié ✓")};
+}
 let pendingDel=null;
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-id]");
   if(b){const id=b.dataset.id;st.c[id]=Math.max(0,Math.round(((st.c[id]||0)+ +b.dataset.d)*100)/100);if(!st.c[id])delete st.c[id];save();render();return;}
+  const ed=e.target.closest("button[data-edit]");
+  if(ed){openEdit(ed.dataset.edit);return;}
   const d=e.target.closest("button[data-del]");
   if(d){const id=d.dataset.del;
     if(pendingDel!==id){pendingDel=id;d.textContent="Toucher encore pour supprimer";return;}
@@ -2389,5 +2411,5 @@ showTab(H==="mediter"?"m":H==="assiette"?"a":H==="journal"?"n":H==="aujourdhui"?
   }
 })();
 </script>
-<script src="/livret.js?v=1797278101"></script>
+<script src="/livret.js?v=1797281198"></script>
 </html>
