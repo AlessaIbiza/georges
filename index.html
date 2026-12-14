@@ -63,7 +63,7 @@
 @keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
-<script>(function(){var B="1797272619";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){var B="1797272754";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -1472,6 +1472,9 @@ const OFFERTS=[
 //  - type "video" : une nouvelle vidéo gratuite sur YouTube. youtube = lien de la vidéo.
 // debut / fin : la période où Georges l'affiche sur l'écran Aujourd'hui. Après, elle reste dans « Les annonces de Georges ».
 const NOUVEAUTES=[
+ {id:"pouvoir",type:"serie",label:"L'aventure du moment",titre:"Je reprends le pouvoir sur ma vie",sous:"L'aventure de 3 mois pour entrer dans 2027",debut:"2026-12-14",fin:"2027-03-31",
+  youtube:"https://youtu.be/j3ipY9e9TUQ",yt:"▶ Voir le teaser",page:"https://univers.lamagiedalessa.com/aventure/",
+  mot:"Coucou, c'est Georges ! Et si 2027 était l'année où tu reprends le pouvoir sur ta vie ? Trois mois d'aventure, pas à pas, et je viens avec toi."},
  {id:"appel",type:"serie",titre:"L'Appel des Gardiens",sous:"30 jours pour trouver le sens de ta vie",debut:"2026-10-18",fin:"2027-12-31",
   youtube:"https://youtu.be/3_lAj-ckL8Q",episode:"Pourquoi est-ce que je suis sur Terre ?",page:"https://www.lamagiedalessa.com/product-page/30-jours-pour-retrouver-le-sens-de-ta-vie",coupon:"GARDIENS2026",remise:"−50 %",
   mot:"Coucou, c'est Georges ! Tu veux aller plus loin ? 30 jours pour trouver le sens de ta vie, te souvenir de qui tu es et œuvrer pour le monde. Crois-moi, ça fera toute la différence."},
@@ -1715,8 +1718,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElemen
 function renderMedits(){
   const sec=(t,L)=>`<section class="card"><h2>${t}<span>${L.length}</span></h2>${L.map(m=>`<div class="med"><div class="info"><div class="name">${esc(m[0])}</div><div class="meta">${esc(m[1])}</div></div>${linkHTML(m)}</div>`).join("")}</section>`;
   const nv=NOUVEAUTES.filter(n=>n.debut<=today);
-  const nvHTML=nv.length?`<section class="card"><h2>Les annonces de Georges<span>${nv.length}</span></h2>${nv.map(n=>`<div class="med"><div class="info"><div class="name">${esc(n.titre)}</div><div class="meta">${n.type==="serie"?"La série du moment":n.type==="noel"?"Le mois de la magie":"Vidéo gratuite"} · ${esc(n.sous)}${n.episode?` · Épisode 1 offert : « ${esc(n.episode)} »`:""}</div></div>
-      ${n.type==="serie"?(n.youtube?ytBtn(n.youtube,n.titre+" · Épisode 1","▶ Épisode 1 offert"):"")+(n.page?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?"":`<span class="soon">Lien à venir</span>`)):n.type==="noel"?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?ytBtn(n.youtube,n.titre,"▶ Regarder"," buy"):`<span class="soon">Lien à venir</span>`)}</div>`).join("")}</section>`:"";
+  const nvHTML=nv.length?`<section class="card"><h2>Les annonces de Georges<span>${nv.length}</span></h2>${nv.map(n=>`<div class="med"><div class="info"><div class="name">${esc(n.titre)}</div><div class="meta">${n.label||(n.type==="serie"?"La série du moment":n.type==="noel"?"Le mois de la magie":"Vidéo gratuite")} · ${esc(n.sous)}${n.episode?` · Épisode 1 offert : « ${esc(n.episode)} »`:""}</div></div>
+      ${n.type==="serie"?(n.youtube?ytBtn(n.youtube,n.titre+(n.yt?" · Teaser":" · Épisode 1"),n.yt||"▶ Épisode 1 offert"):"")+(n.page?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?"":`<span class="soon">Lien à venir</span>`)):n.type==="noel"?`<a class="go buy" href="${esc(n.page)}" target="_blank" rel="noopener">Découvrir ↗</a>`:(n.youtube?ytBtn(n.youtube,n.titre,"▶ Regarder"," buy"):`<span class="soon">Lien à venir</span>`)}</div>`).join("")}</section>`:"";
   const exoCard=`<section class="card"><h2>Exercice du matin<span>2 min 30</span></h2><div class="med"><div class="info"><div class="name">Ancrage et étirement</div><div class="meta">5 mouvements de 30 secondes, en images</div></div><button type="button" class="go" data-exo="1">Ouvrir la fiche</button></div></section>`;
   const brCard=`<section class="card"><h2>Respirations<span>${BREATHS.length}</span></h2>${BREATHS.map((b,i)=>`<div class="med"><div class="info"><div class="name">${b.e} ${esc(b.n)}</div><div class="meta">${esc(b.s)} · ${brDur(b)}</div>${b.fast?`<div class="meta" style="color:var(--vitc);font-weight:600">⚠️ Assis ou allongé, jamais debout, en conduisant ou dans l'eau. À éviter enceinte, ou en cas d'hypertension, de souci cardiaque ou d'épilepsie.</div>`:""}</div><button type="button" class="go" data-br="${i}">Respirer</button></div>`).join("")}</section>`;
   document.getElementById("medits").innerHTML=sec("Mon voyage intérieur immersif",VOYAGES)+nvHTML+sec("Mes méditations",MEDITS)+sec("Mes playlists YouTube",PLAYLISTS);
@@ -2385,5 +2388,5 @@ showTab(H==="mediter"?"m":H==="assiette"?"a":H==="journal"?"n":H==="aujourdhui"?
   }
 })();
 </script>
-<script src="/livret.js?v=1797272619"></script>
+<script src="/livret.js?v=1797272754"></script>
 </html>
