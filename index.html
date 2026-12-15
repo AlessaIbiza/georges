@@ -64,7 +64,7 @@
 @media (prefers-reduced-motion:reduce){.xdeco i{animation:none!important}}
 </style>
 <script>(function(){function P(){try{return JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){return{}}}window.GX=function(f,m){return P().genre==="m"?m:f};window.PREN=function(){var n=(P().prenom||"").trim();return n?n.charAt(0).toUpperCase()+n.slice(1):""};document.addEventListener("DOMContentLoaded",function(){if(P().genre==="m")document.querySelectorAll(".gx").forEach(function(e){e.textContent=e.dataset.m})})})();</script><script>(function(){function d(){var x=new Date();return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}var D=d();function chk(){var a=document.activeElement;if(document.visibilityState==="visible"&&d()!==D&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){D=d();location.reload()}}document.addEventListener("visibilitychange",chk);window.addEventListener("pageshow",chk);window.addEventListener("focus",chk);setInterval(chk,60000)})();</script>
-<script>(function(){var B="1797322404";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
+<script>(function(){var B="1797349009";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k="gv-reload";try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});})();</script>
 <title>Georges</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -927,6 +927,7 @@ const CATS=[
   ["yaS","Yaourt de soja enrichi","1 pot de 125 g",5,0.5,0.3,150,0,0],
   ["avoine","Flocons d'avoine","40 g",5.3,1.7,1.6,20,0,0],
   ["painC","Pain complet","1 tranche, 40 g",3.5,1,0.7,30,0,0],
+  ["painB","Pain blanc de boulanger","1 tranche, 40 g",3.4,0.5,0.3,12,0,0],
   ["cacah","Beurre de cacahuète","1 c. à soupe",4,0.3,0.45,7.5,0,0],
   ["pureeA","Purée d'amande","2 c. à soupe",7,1.2,1,85,0,0],
   ["tahini","Tahini (crème de sésame)","1 c. à soupe",2.6,1.3,0.7,60,0,0]]},
@@ -941,6 +942,7 @@ const CATS=[
   ["poisC","Pois chiches cuits","150 g",13,4.3,2.3,73,2,0],
   ["haric","Haricots rouges ou blancs cuits","150 g",13,3.3,1.5,60,2,0],
   ["houmous","Houmous","3 c. à soupe, 50 g",4,1.2,0.9,20,0,0],
+  ["houmousC","Houmous à la cuillère","1 c. à soupe, 17 g",1.3,0.4,0.3,7,0,0],
   ["edam","Edamame","100 g",11,2.3,1.4,63,6,0.3],
   ["petitsP","Petits pois","100 g",5.4,1.5,1.2,27,14,0],
   ["seitan","Seitan","100 g",25,2,0.6,40,0,0],
@@ -1042,8 +1044,8 @@ function allCats(){const C=CATS.map(c=>Object.assign({},c,{items:c.items.map(ED)
 function allFoods(){return allCats().flatMap(c=>c.items);}
 const FOODMAP=()=>Object.fromEntries(allFoods().map(f=>[f[0],f]));
 // kcal par portion (valeurs moyennes Ciqual/USDA, arrondies)
-const KCAL={wakame:23,laitS:85,laitA:40,yaS:65,avoine:150,painC:95,cacah:95,pureeA:200,tahini:90,tofu:130,oeufV:65,tempeh:190,tvp:165,lent:230,soupeL:180,pateL:270,
- poisC:245,haric:190,houmous:140,edam:120,petitsP:80,seitan:140,poudre:115,courge:170,chanvre:115,chia:100,lin:55,tourn:175,sesame:52,amande:175,
+const KCAL={wakame:23,laitS:85,laitA:40,yaS:65,avoine:150,painC:95,painB:105,cacah:95,pureeA:200,tahini:90,tofu:130,oeufV:65,tempeh:190,tvp:165,lent:230,soupeL:180,pateL:270,
+ poisC:245,haric:190,houmous:140,houmousC:47,edam:120,petitsP:80,seitan:140,poudre:115,courge:170,chanvre:115,chia:100,lin:55,tourn:175,sesame:52,amande:175,
  cajou:170,noix:200,bresil:66,olive:120,colza:120,quinoa:180,riz:195,rizC:185,sarrasin:140,pates:185,patesB:235,patesSG:200,patateD:180,pdt:170,
  avocat:120,radis:8,carotte:40,epinard:35,kale:25,pakchoi:13,brocoli:35,chouF:25,poivron:23,tomate:22,courgette:25,haricV:45,betterave:45,champi:22,
  salade:13,persil:5,nori:15,orange:65,jusO:90,kiwi:45,citron:10,grenade:70,raisin:105,raisinS:90,fraise:32,framb:52,myrtille:55,papaye:65,mangue:90,
@@ -1153,8 +1155,8 @@ function render(){
   document.getElementById("ate").innerHTML=ate.join("");
   document.getElementById("ateN").textContent=ate.length?ate.length+" aliment"+(ate.length>1?"s":""):"";
   // protéines complètes : deux familles + quantité
-  const LEG=["tofu","tempeh","tvp","lent","soupeL","pateL","poisC","haric","houmous","edam","petitsP","poudre","laitS","yaS","cacah"];
-  const CER=["avoine","painC","quinoa","riz","rizC","sarrasin","pates","seitan","courge","chanvre","chia","lin","tourn","sesame","amande","cajou","noix","bresil","tahini","pureeA"];
+  const LEG=["tofu","tempeh","tvp","lent","soupeL","pateL","poisC","haric","houmous","houmousC","edam","petitsP","poudre","laitS","yaS","cacah"];
+  const CER=["avoine","painC","painB","quinoa","riz","rizC","sarrasin","pates","seitan","courge","chanvre","chia","lin","tourn","sesame","amande","cajou","noix","bresil","tahini","pureeA"];
   const has=L=>L.some(id=>(st.c[id]||0)>0);
   const pl=has(LEG),pg=has(CER),pq=T.p>=target;
   const ps=brick("pL","pLs",pl,pl?"Pleine":"lentilles, tofu, pois…")+brick("pG","pGs",pg,pg?"Pleine":"riz, avoine, graines…")+brick("pQ","pQs",pq,pq?"Pleine":`encore ${target-Math.round(T.p)} g`);
@@ -2411,5 +2413,5 @@ showTab(H==="mediter"?"m":H==="assiette"?"a":H==="journal"?"n":H==="aujourdhui"?
   }
 })();
 </script>
-<script src="/livret.js?v=1797322404"></script>
+<script src="/livret.js?v=1797349009"></script>
 </html>
