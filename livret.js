@@ -267,14 +267,7 @@ function oneP(){const G=document.getElementById("pane-g"),J=document.getElementB
  const lab=t=>{const d=document.createElement("div");d.className="stitle lv-st";d.textContent=t;return d};
  const fold=(sec,open)=>{if(!sec)return null;sec.classList.add("lvc");if(open)sec.classList.add("open");const h2=sec.querySelector("h2");if(h2){h2.setAttribute("role","button");h2.tabIndex=0;h2.addEventListener("click",()=>sec.classList.toggle("open"))}return sec};
  const hero=J.querySelector("section.hero");
- // le mot de Georges en haut de la page, au lieu de l'écran qui s'ouvre avant
- try{const gm=document.getElementById("gmsg");if(gm&&typeof gMode!=="undefined"&&gMode==="jour")gm.hidden=true;
-  const mot=document.createElement("section");mot.className="card lv-mot";
-  mot.innerHTML='<div class="lv-mot-p gport sm"></div><div><div class="lv-mot-k">Le mot de Georges'+(PREN()?" pour "+esc(PREN()):"")+'</div><p class="lv-mot-t"></p></div>';
-  mot.querySelector(".lv-mot-t").textContent=(typeof gToday!=="undefined"?gToday:"");
-  try{mot.querySelector(".gport").innerHTML=U(xmas(GEORGES_SVG))}catch(_){try{mot.querySelector(".gport").innerHTML=U(GEORGES_SVG)}catch(__){}}
-  J.insertBefore(mot,J.firstChild);
-  window.showGeorges=function(){};}catch(_){}
+  // le mot de Georges reste sur l'écran d'ouverture, comme avant
  // 1. Nourrir Georges
  const g=document.createElement("div");g.className="lv-grp";g.appendChild(lab("🐾 Nourrir Georges"));
  [G.querySelector(".tamatop"),G.querySelector("section.stage"),G.querySelector(".gauges"),G.querySelector(".acts")].forEach(x=>{if(x)g.appendChild(x)});
